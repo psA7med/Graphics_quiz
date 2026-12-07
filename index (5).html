@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGL Quiz Revision &amp; Basmaga — Bilingual Summary + 48 Quiz Questions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Firjar:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       LOCKED COLOR PALETTE — STRICT 60-30-10 CONTRACT (ZERO EXTRA HEX CODES)
+       ========================================================================= */
+    :root {
+      --ink: #110908;
+      --paper: #f9f4f1;
+      --primary: #af6d55;
+      --secondary: #d0cc9a;
+      --accent: #bbc686;
+
+      --ink-72: rgba(17, 9, 8, 0.72);
+      --ink-55: rgba(17, 9, 8, 0.55);
+      --ink-20: rgba(17, 9, 8, 0.20);
+      --ink-12: rgba(17, 9, 8, 0.12);
+      --ink-06: rgba(17, 9, 8, 0.06);
+
+      --secondary-45: rgba(208, 204, 154, 0.45);
+      --secondary-25: rgba(208, 204, 154, 0.25);
+      --primary-16: rgba(175, 109, 85, 0.16);
+      --primary-10: rgba(175, 109, 85, 0.10);
+      --accent-35: rgba(187, 198, 134, 0.35);
+      --accent-20: rgba(187, 198, 134, 0.20);
+
+      --font-ar: 'Firjar', 'IBM Plex Sans Arabic', sans-serif;
+      --font-en: 'Bespoke Serif', Georgia, serif;
+      --font-meta: 'Saira Condensed', sans-serif;
+
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 16px;
+      --sp-4: 24px;
+      --sp-5: 32px;
+      --sp-6: 48px;
+      --sp-7: 64px;
+
+      --radius: 2px;
+      --frame-shadow: 3px 3px 0px rgba(17, 9, 8, 0.92);
+      --frame-shadow-sm: 2px 2px 0px rgba(17, 9, 8, 0.85);
+
+      /* Theme-aware semantic tokens (Light Mode defaults — 100% original look) */
+      --surface: #f9f4f1;
+      --tab-hover: #ebe4d1;
+      --grid-border: #110908;
+      --border-main: #110908;
+      --on-primary: #f9f4f1;
+      --on-accent: #110908;
+      --chrome-dark-bg: #110908;
+      --chrome-dark-text: #f9f4f1;
+      --dot-pattern: rgba(17, 9, 8, 0.045);
+
+      /* Theme-aware SVG tokens for OS Interactive Labs (Light Mode — Locked 5-Color Palette) */
+      --svg-bg: #f9f4f1;
+      --svg-box: #f9f4f1;
+      --svg-primary: #af6d55;
+      --svg-on-primary: #f9f4f1;
+      --svg-secondary: #d0cc9a;
+      --svg-secondary-soft: rgba(208, 204, 154, 0.45);
+      --svg-on-secondary: #110908;
+      --svg-accent: #bbc686;
+      --svg-on-accent: #110908;
+      --svg-ink: #110908;
+      --svg-stroke: #110908;
+    }
+
+    /* =========================================================================
+       WARM TINTED EDITORIAL DARK MODE — SAME PALETTE HUES DARKENED (NO BLACK/GRAY)
+       ========================================================================= */
+    [data-theme="dark"] {
+      --ink: #f5ece6;
+      --paper: #241612;
+      --surface: #311f19;
+      --primary: #d99278;
+      --secondary: #423e24;
+      --accent: #b4c27c;
+
+      --ink-72: rgba(245, 236, 230, 0.78);
+      --ink-55: rgba(245, 236, 230, 0.58);
+      --ink-20: rgba(212, 186, 148, 0.24);
+      --ink-12: rgba(212, 186, 148, 0.14);
+      --ink-06: rgba(212, 186, 148, 0.08);
+
+      --secondary-45: #38341f;
+      --secondary-25: #2b2418;
+      --primary-16: rgba(175, 109, 85, 0.26);
+      --primary-10: rgba(175, 109, 85, 0.16);
+      --accent-35: rgba(187, 198, 134, 0.24);
+      --accent-20: rgba(187, 198, 134, 0.14);
+
+      --tab-hover: #3e2920;
+      --grid-border: #6b5040;
+      --border-main: #6b5040;
+      --on-primary: #fdf7f3;
+      --on-accent: #241612;
+      --chrome-dark-bg: #462b21;
+      --chrome-dark-text: #f5ece6;
+      --dot-pattern: rgba(208, 204, 154, 0.055);
+      --frame-shadow: 3px 3px 0px rgba(17, 9, 8, 0.65);
+      --frame-shadow-sm: 2px 2px 0px rgba(17, 9, 8, 0.52);
+
+      /* Theme-aware SVG tokens for OS Interactive Labs (Dark Mode) */
+      --svg-bg: #2c1c16;
+      --svg-box: #311f19;
+      --svg-primary: #8f4e38;
+      --svg-on-primary: #fdf7f3;
+      --svg-secondary: #423e24;
+      --svg-secondary-soft: #38341f;
+      --svg-on-secondary: #f5ece6;
+      --svg-accent: #3c4424;
+      --svg-on-accent: #f5ece6;
+      --svg-ink: #f5ece6;
+      --svg-stroke: rgba(245, 236, 230, 0.52);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--paper);
+      color: var(--ink);
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(var(--dot-pattern) 1px, transparent 0);
+      background-size: 24px 24px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-en { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; }
+    .font-meta { font-family: var(--font-meta); letter-spacing: 0.05em; text-transform: uppercase; }
+    .font-ar { font-family: var(--font-ar); direction: rtl; }
+
+    /* Main Broadsheet Container — Strict Containment (Fixes RTL Left Overflow!) */
+    .gazette-shell-top {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--sp-3) var(--sp-3) 0;
+    }
+    .gazette-shell {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--sp-3) var(--sp-3);
+    }
+    @media (min-width: 900px) {
+      .gazette-shell-top { padding: var(--sp-4) var(--sp-5) 0; }
+      .gazette-shell { padding: 0 var(--sp-5) var(--sp-7); }
+    }
+
+    /* =========================================================================
+       TOP NEWSPAPER MASTHEAD & 6-TAB QUICK LINKS BAR
+       ========================================================================= */
+    .top-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--secondary-45);
+      border: 2px solid var(--ink);
+      font-family: var(--font-meta);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      direction: ltr;
+      width: 100%;
+    }
+
+    /* CLASSIC BROADSHEET MASTHEAD — FULL-WIDTH EDGE-TO-EDGE CENTERED HERO IMAGE */
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      margin: var(--sp-3) 0 0;
+      padding: var(--sp-4) var(--sp-3);
+      min-height: clamp(230px, 38vh, 320px);
+      border-top: 4px double var(--ink);
+      border-bottom: 4px double var(--ink);
+      border-left: none;
+      border-right: none;
+      background: var(--paper);
+      text-align: center;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+    @media (min-width: 640px) {
+      .masthead {
+        min-height: clamp(300px, 46vh, 420px);
+        padding: var(--sp-5) var(--sp-4);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masthead {
+        min-height: clamp(380px, 54vh, 520px);
+        padding: var(--sp-6) var(--sp-5);
+      }
+    }
+
+    .masthead-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .masthead-bg-img {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    /* Strictly Transparent Text Overlay — ZERO background fill, ZERO box, ZERO scrim! */
+    .masthead-overlay {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-meta);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.16em;
+      margin-bottom: var(--sp-2);
+      direction: ltr;
+      text-shadow: 0 0 12px var(--paper), 0 0 4px var(--paper);
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: clamp(1.9rem, 4.8vw, 3.55rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 16px var(--paper), 0 0 6px var(--paper), 0 1px 0 var(--paper);
+    }
+
+    .masthead-subtitle {
+      margin: var(--sp-2) auto 0;
+      max-width: 44ch;
+      font-family: var(--font-ar);
+      font-size: clamp(0.98rem, 2vw, 1.1rem);
+      font-weight: 700;
+      color: var(--ink);
+      text-shadow: 0 0 12px var(--paper), 0 0 4px var(--paper);
+    }
+    [data-theme="dark"] .masthead-kicker,
+    [data-theme="dark"] .masthead-title,
+    [data-theme="dark"] .masthead-subtitle {
+      text-shadow: 0 0 14px var(--surface), 0 0 5px var(--surface);
+    }
+
+    /* Boxed 6-Tab Quick Links Strip (Uniform 2px grid borders via gap+bg — zero border glitches!) */
+    .quick-links-wrap { margin-top: var(--sp-4); width: 100%; }
+    .quick-links-label {
+      font-family: var(--font-meta);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-72);
+      margin-bottom: var(--sp-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--grid-border);
+      border: 2px solid var(--border-main);
+      box-shadow: var(--frame-shadow);
+      width: 100%;
+    }
+    @media (min-width: 720px) {
+      .quick-links-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 12px var(--sp-3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      text-align: right;
+      min-width: 0;
+      width: 100%;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-tab:hover { background: var(--tab-hover); }
+    .nav-tab.active { background: var(--primary); color: var(--on-primary); }
+    .nav-tab.active .tab-sub, .nav-tab.active .tab-arrow { color: var(--on-primary); opacity: 0.95; }
+
+    .tab-title {
+      display: block;
+      font-family: var(--font-ar);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .tab-title.en-title {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .tab-sub {
+      display: block;
+      font-family: var(--font-meta);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-55);
+      margin-top: 2px;
+      direction: ltr;
+      text-align: right;
+    }
+    .tab-arrow {
+      font-family: var(--font-meta);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       GOLDEN RATIO WORKSPACE — STRICT minmax(0, 1fr) (NO HORIZONTAL DRIFT!)
+       ========================================================================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-5);
+      align-items: start;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .workspace.with-sidebar {
+        grid-template-columns: minmax(260px, 30%) minmax(0, 1fr);
+        gap: var(--sp-5);
+      }
+    }
+
+    .reading-column,
+    .editorial-sidebar,
+    .study-section,
+    .chapter-banner,
+    .micro-unit,
+    .lab-card,
+    .q-card,
+    .exam-group-card,
+    .filter-panel,
+    .radar-card {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .editorial-sidebar {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--frame-shadow);
+    }
+    @media (min-width: 1024px) {
+      .editorial-sidebar {
+        position: sticky;
+        top: var(--sp-3);
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+      }
+    }
+    .sidebar-header {
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--secondary);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-meta);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .sidebar-dots { display: flex; gap: 4px; flex-shrink: 0; }
+    .sidebar-dots span {
+      width: 8px; height: 8px; border-radius: 50%;
+      border: 1.5px solid var(--ink); display: inline-block;
+    }
+    .sidebar-body { padding: var(--sp-3); }
+    .scope-pill {
+      padding: var(--sp-2);
+      background: var(--secondary-25);
+      border: 1px solid var(--ink-20);
+      font-family: var(--font-meta);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      direction: ltr;
+      margin-bottom: var(--sp-3);
+      overflow-wrap: break-word;
+    }
+    .toc-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: var(--sp-2);
+    }
+    .toc-link {
+      display: block; text-decoration: none; color: var(--ink);
+      padding: var(--sp-2); border: 1px solid var(--ink-12); background: var(--paper);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .toc-link:hover { background: var(--secondary-45); border-color: var(--ink); }
+    .toc-code {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-meta); font-size: 0.78rem; font-weight: 700;
+      color: var(--primary); direction: ltr;
+    }
+    .toc-title { display: block; font-size: 0.92rem; font-weight: 600; margin-top: 4px; line-height: 1.45; }
+    .progress-box { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 2px solid var(--ink); }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-meta); font-size: 0.85rem; font-weight: 700; margin-bottom: var(--sp-2);
+    }
+    .progress-track { height: 12px; border: 1.5px solid var(--ink); background: var(--paper); }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    /* =========================================================================
+       CHAPTER HEADER & INTERLEAVED MICRO-CARDS
+       ========================================================================= */
+    .chapter-banner {
+      border: 2px solid var(--ink);
+      background: var(--secondary-45);
+      padding: var(--sp-4);
+      margin-bottom: var(--sp-4);
+      box-shadow: var(--frame-shadow);
+    }
+    @media (max-width: 640px) { .chapter-banner { padding: var(--sp-3); } }
+    .chapter-banner-meta {
+      font-family: var(--font-meta); font-size: 0.88rem; font-weight: 700;
+      color: var(--primary); direction: ltr; text-align: left;
+    }
+    .chapter-banner h2 {
+      margin: var(--sp-2) 0 var(--sp-1);
+      font-family: var(--font-en); font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+      line-height: 1.22; direction: ltr; text-align: left;
+    }
+    .chapter-banner .banner-ar { font-size: 1.12rem; font-weight: 700; color: var(--ink); margin: var(--sp-2) 0 0; }
+    .boundary-notice {
+      margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3);
+      border-inline-start: 4px solid var(--primary); background: var(--paper);
+      font-size: 0.92rem; color: var(--ink-72);
+    }
+
+    .study-section {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--frame-shadow);
+      margin-bottom: var(--sp-5);
+    }
+    .section-chrome {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--sp-2); padding: var(--sp-2) var(--sp-3);
+      background: var(--secondary); border-bottom: 2px solid var(--ink); direction: ltr;
+    }
+    .section-chrome-left {
+      display: flex; align-items: center; gap: var(--sp-2);
+      font-family: var(--font-meta); font-size: 0.9rem; font-weight: 700; color: var(--ink);
+    }
+    .section-chrome-right {
+      font-family: var(--font-meta); font-size: 0.84rem; font-weight: 700; color: var(--primary);
+    }
+    .section-inner { padding: var(--sp-4); }
+    @media (max-width: 640px) { .section-inner { padding: var(--sp-3); } }
+
+    .section-headline-en {
+      margin: 0; font-family: var(--font-en);
+      font-size: clamp(1.22rem, 2.2vw, 1.7rem); line-height: 1.28;
+      color: var(--ink); direction: ltr; text-align: left;
+      overflow-wrap: break-word;
+    }
+    .section-headline-ar {
+      margin: var(--sp-2) 0 var(--sp-3); font-family: var(--font-ar);
+      font-size: 1.18rem; font-weight: 700; color: var(--primary); line-height: 1.45;
+    }
+
+    .tag-row {
+      display: flex; flex-wrap: wrap; gap: var(--sp-2);
+      margin-bottom: var(--sp-4); padding-bottom: var(--sp-3);
+      border-bottom: 1px solid var(--ink-20); direction: ltr;
+    }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; font-family: var(--font-meta); font-size: 0.8rem; font-weight: 700;
+      border: 1.5px solid var(--ink); background: var(--accent-35); color: var(--ink);
+      border-radius: var(--radius);
+    }
+    .meta-pill.tarek { background: var(--primary); color: var(--paper); }
+
+    /* Micro-Chunked Interleaved Study Cards */
+    .units-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      width: 100%;
+    }
+    .micro-unit {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .micro-unit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--secondary-45);
+      border-bottom: 1.5px solid var(--ink);
+      direction: ltr;
+    }
+    .micro-unit-title {
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+    .micro-unit-slide {
+      font-family: var(--font-meta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 2px 8px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      flex-shrink: 0;
+    }
+
+    /* Part A: Ultra-Concise Exam-Key English Summary */
+    .micro-en {
+      padding: var(--sp-3);
+      background: var(--secondary-25);
+      border-bottom: 1px dashed var(--ink-20);
+      direction: ltr;
+      text-align: left;
+      width: 100%;
+    }
+    .micro-en-label {
+      font-family: var(--font-meta);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-55);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .micro-en-text {
+      margin: 0;
+      width: 100%;
+      font-family: var(--font-en);
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink);
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    /* Part B: Deep, Structured Egyptian Arabic Explanation */
+    .micro-ar {
+      padding: var(--sp-3);
+      background: var(--paper);
+      direction: rtl;
+      text-align: right;
+      width: 100%;
+    }
+    .micro-ar-label {
+      font-family: var(--font-meta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .micro-ar-body {
+      width: 100%;
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      line-height: 1.82;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+    .micro-ar-body ul, .micro-ar-body ol {
+      margin: 0;
+      padding-inline-start: 22px;
+    }
+    .micro-ar-body li {
+      margin-bottom: 8px;
+    }
+    .micro-ar-body li:last-child { margin-bottom: 0; }
+    .micro-ar-body ul ul, .micro-ar-body ol ul {
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+    .micro-ar-body code {
+      font-family: var(--font-en);
+      background: var(--secondary-45);
+      padding: 1px 6px;
+      border: 1px solid var(--ink-20);
+      font-size: 0.88rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+    }
+
+    /* Basmaga Strip */
+    .micro-basmaga {
+      padding: 10px var(--sp-3);
+      background: var(--accent-35);
+      border-top: 1.5px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--sp-2);
+    }
+    .basmaga-tag {
+      flex-shrink: 0;
+      font-family: var(--font-ar);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--radius);
+    }
+
+    /* =========================================================================
+       INTERACTIVE ANIMATED NETWORK LABS (9 LIVE SIMULATORS — LOCKED PALETTE)
+       ========================================================================= */
+    .lab-card {
+      margin-top: var(--sp-4);
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--frame-shadow-sm);
+      overflow: hidden;
+    }
+    .lab-header {
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      direction: ltr;
+    }
+    .lab-title {
+      font-family: var(--font-meta);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .lab-badge {
+      font-family: var(--font-meta);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      background: var(--accent);
+      color: var(--ink);
+    }
+    .lab-body {
+      padding: var(--sp-3);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-3);
+      align-items: center;
+    }
+    .lab-btn {
+      appearance: none;
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--frame-shadow-sm);
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+    .lab-btn:hover { background: var(--secondary-45); transform: translateY(-1px); }
+    .lab-btn.active, .lab-btn.primary {
+      background: var(--primary);
+      color: var(--paper);
+    }
+    .lab-btn.accent {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .lab-stage {
+      border: 1.5px solid var(--ink);
+      background: var(--secondary-25);
+      padding: var(--sp-3);
+      width: 100%;
+      overflow: hidden;
+    }
+    .lab-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-width: 100%;
+    }
+    .lab-readout {
+      margin-top: var(--sp-3);
+      padding: 10px var(--sp-3);
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .lab-sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-3);
+      direction: ltr;
+    }
+    .lab-slider-box {
+      border: 1px solid var(--ink-20);
+      background: var(--paper);
+      padding: 8px 10px;
+    }
+    .lab-slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-meta);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .lab-slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .lab-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--sp-2);
+      margin-top: var(--sp-3);
+      direction: ltr;
+    }
+    .lab-metric {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .lab-metric-val {
+      display: block;
+      font-family: var(--font-meta);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .lab-metric-lbl {
+      display: block;
+      font-family: var(--font-meta);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-72);
+    }
+
+    /* Animated SVG Flows (Pure CSS Keyframes) */
+    .flow-line {
+      stroke-dasharray: 7 7;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    .flow-line.slow { animation-duration: 3.4s; }
+    .flow-line.fast { animation-duration: 0.75s; }
+    .flow-line.reverse { animation-direction: reverse; }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pulse-box {
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* Editorial Callouts */
+    .callout-prereq {
+      margin: 0 0 var(--sp-4);
+      padding: var(--sp-3);
+      background: var(--accent-20);
+      border: 1.5px solid var(--ink);
+      border-inline-start: 5px solid var(--accent);
+      font-size: 0.96rem;
+    }
+    .callout-prereq .callout-head {
+      font-family: var(--font-meta); font-size: 0.84rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 4px; display: block;
+    }
+    .callout-tarek {
+      margin: var(--sp-4) 0 0;
+      padding: var(--sp-3);
+      background: var(--primary-10);
+      border: 1.5px solid var(--ink);
+      border-inline-start: 5px solid var(--primary);
+      font-size: 0.96rem;
+    }
+    .callout-tarek .callout-head {
+      font-family: var(--font-meta); font-size: 0.85rem; font-weight: 700;
+      color: var(--primary); margin-bottom: 4px; display: block;
+    }
+
+    /* =========================================================================
+       INTERACTIVE QUESTION CARDS (CHECKPOINTS & EXAM BANK)
+       ========================================================================= */
+    .checkpoint-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--sp-2); margin-top: var(--sp-4); padding: var(--sp-2) var(--sp-3);
+      background: var(--ink); color: var(--paper);
+    }
+    .checkpoint-header h4 { margin: 0; font-family: var(--font-ar); font-size: 0.98rem; font-weight: 700; }
+    .checkpoint-count { font-family: var(--font-meta); font-size: 0.86rem; font-weight: 700; color: var(--secondary); direction: ltr; }
+
+    .q-list { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-3); }
+    .q-card { border: 1.5px solid var(--ink); background: var(--paper); padding: var(--sp-3); }
+    .q-card.is-correct { box-shadow: inset 5px 0 0 var(--accent); }
+    .q-card.is-wrong { box-shadow: inset 5px 0 0 var(--primary); }
+
+    .q-meta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); direction: ltr; }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .q-badge {
+      font-family: var(--font-meta); font-size: 0.78rem; font-weight: 700;
+      padding: 2px 8px; border: 1px solid var(--ink); background: var(--secondary-45); color: var(--ink);
+    }
+    .q-badge.tarek { background: var(--primary); color: var(--paper); }
+    .q-badge.type { background: var(--paper); }
+
+    .q-stem {
+      font-family: var(--font-en); font-size: 1rem; font-weight: 600;
+      line-height: 1.55; color: var(--ink); margin: var(--sp-2) 0 var(--sp-3);
+      direction: ltr; text-align: left; overflow-wrap: break-word;
+    }
+
+    .q-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); direction: ltr; }
+    @media (min-width: 680px) { .q-options.tf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .opt-btn {
+      appearance: none; width: 100%; text-align: left;
+      font-family: var(--font-en); font-size: 0.94rem; line-height: 1.45;
+      padding: 10px var(--sp-3); border: 1.5px solid var(--ink);
+      background: var(--paper); color: var(--ink); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+      overflow-wrap: break-word;
+      transition: background 0.12s ease;
+    }
+    .opt-btn:hover { background: var(--secondary-45); }
+    .opt-btn.selected-correct { background: var(--accent); color: var(--ink); font-weight: 700; }
+    .opt-btn.selected-wrong { background: var(--primary); color: var(--paper); font-weight: 700; }
+    .opt-btn.reveal-correct { background: var(--accent-35); border-width: 2px; font-weight: 700; }
+
+    .q-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--sp-2); margin-top: var(--sp-3); padding-top: var(--sp-2);
+      border-top: 1px dashed var(--ink-20);
+    }
+    .btn-editorial {
+      appearance: none; font-family: var(--font-ar); font-size: 0.88rem; font-weight: 700;
+      padding: 6px 14px; border: 1.5px solid var(--ink); background: var(--secondary-45);
+      color: var(--ink); cursor: pointer; box-shadow: var(--frame-shadow-sm);
+      transition: transform 0.1s ease, background 0.14s ease;
+    }
+    .btn-editorial:hover { background: var(--secondary); transform: translateY(-1px); }
+    .btn-editorial:active { transform: translateY(1px); }
+    .btn-editorial.primary { background: var(--primary); color: var(--paper); }
+    .btn-editorial.primary:hover { background: var(--ink); color: var(--paper); }
+
+    .q-status-text { font-family: var(--font-meta); font-size: 0.86rem; font-weight: 700; }
+    .q-exp-drawer {
+      display: none; margin-top: var(--sp-3); padding: var(--sp-3);
+      background: var(--secondary-25); border: 1.5px solid var(--ink);
+      border-inline-start: 4px solid var(--ink); font-size: 0.96rem; line-height: 1.72;
+    }
+    .q-exp-drawer.open { display: block; }
+    .essay-model {
+      font-family: var(--font-en); direction: ltr; text-align: left;
+      background: var(--paper); border: 1px solid var(--ink-20);
+      padding: var(--sp-3); margin-bottom: var(--sp-2); white-space: pre-line;
+      font-size: 0.93rem; line-height: 1.6; overflow-wrap: break-word;
+    }
+
+    /* =========================================================================
+       EXAM BANK & RADAR VIEWS
+       ========================================================================= */
+    .filter-panel {
+      border: 2px solid var(--ink); background: var(--paper);
+      padding: var(--sp-4); box-shadow: var(--frame-shadow); margin-bottom: var(--sp-4);
+    }
+    @media (max-width: 640px) { .filter-panel { padding: var(--sp-3); } }
+    .filter-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+    .filter-chip {
+      appearance: none; font-family: var(--font-meta); font-size: 0.86rem; font-weight: 700;
+      padding: 6px 12px; border: 1.5px solid var(--ink); background: var(--paper);
+      color: var(--ink); cursor: pointer;
+    }
+    .filter-chip:hover { background: var(--secondary-45); }
+    .filter-chip.active { background: var(--ink); color: var(--paper); }
+    .search-input {
+      width: 100%; padding: 10px var(--sp-3); border: 2px solid var(--ink);
+      background: var(--paper); color: var(--ink); font-family: var(--font-ar); font-size: 0.98rem;
+    }
+    .search-input:focus { outline: none; background: var(--secondary-25); }
+
+    .exam-group-card {
+      border: 2px solid var(--ink); background: var(--paper);
+      box-shadow: var(--frame-shadow); margin-bottom: var(--sp-5);
+    }
+    .exam-group-header {
+      padding: var(--sp-3) var(--sp-4); background: var(--secondary);
+      border-bottom: 2px solid var(--ink); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: var(--sp-3);
+    }
+    @media (max-width: 640px) { .exam-group-header { padding: var(--sp-3); } }
+    .exam-group-header.is-tarek { border-top: 5px solid var(--primary); }
+    .exam-group-title { margin: 0; font-family: var(--font-en); font-size: 1.18rem; direction: ltr; text-align: left; }
+    .exam-group-note { margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-72); }
+    .exam-score-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+    .score-badge {
+      font-family: var(--font-meta); font-size: 0.9rem; font-weight: 700;
+      padding: 6px 12px; border: 1.5px solid var(--ink); background: var(--accent-35); direction: ltr;
+    }
+    .exam-group-body { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+    @media (max-width: 640px) { .exam-group-body { padding: var(--sp-3); } }
+
+    .radar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-4); }
+    .radar-card { border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--frame-shadow); }
+    .radar-card-head {
+      padding: var(--sp-2) var(--sp-3); background: var(--primary); color: var(--paper);
+      border-bottom: 2px solid var(--ink); font-family: var(--font-meta);
+      font-size: 0.94rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .radar-card-body { padding: var(--sp-3); overflow-x: auto; }
+    .editorial-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .editorial-table th, .editorial-table td { border: 1px solid var(--ink); padding: var(--sp-2); text-align: right; }
+    .editorial-table th { background: var(--secondary-45); font-family: var(--font-meta); font-size: 0.84rem; }
+
+    /* =========================================================================
+       6TH PAGE: BUILT BY AHMED ALI — EDITORIAL ANIMATED SHOWCASE
+       ========================================================================= */
+    .credits-stage {
+      position: relative;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--frame-shadow);
+      overflow: hidden;
+      width: 100%;
+    }
+    .credits-chrome {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--sp-2) var(--sp-3); background: var(--secondary);
+      border-bottom: 2px solid var(--ink); font-family: var(--font-meta);
+      font-size: 0.9rem; font-weight: 700; direction: ltr;
+    }
+    .ticker-wrap {
+      overflow: hidden; border-bottom: 2px solid var(--ink);
+      background: var(--ink); color: var(--paper); padding: 8px 0; direction: ltr;
+    }
+    .ticker-track { display: flex; width: max-content; animation: tickerSlide 22s linear infinite; }
+    .ticker-item {
+      font-family: var(--font-meta); font-size: 0.92rem; font-weight: 700;
+      letter-spacing: 0.12em; padding-right: 40px; white-space: nowrap;
+    }
+    .ticker-item span { color: var(--accent); }
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .credits-hero {
+      position: relative; padding: var(--sp-6) var(--sp-4); text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 440px;
+    }
+    .credits-bg-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0.28; pointer-events: none;
+    }
+    .net-packet { stroke-dasharray: 8 10; animation: packetFlow 5s linear infinite; }
+    .net-packet.reverse { animation: packetFlowReverse 7s linear infinite; }
+    .net-node { transform-box: fill-box; transform-origin: center; animation: nodePulse 3.2s ease-in-out infinite; }
+    @keyframes packetFlow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    @keyframes packetFlowReverse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 36; } }
+    @keyframes nodePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+
+    .credits-foreground { position: relative; z-index: 2; max-width: 720px; width: 100%; }
+    .built-by-kicker {
+      display: inline-block; font-family: var(--font-meta); font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.24em; padding: 6px 18px; border: 2px solid var(--ink);
+      background: var(--secondary); color: var(--ink); box-shadow: var(--frame-shadow-sm);
+      margin-bottom: var(--sp-3); direction: ltr; animation: fadeSlideDown 0.7s ease both;
+    }
+    .ahmed-name-stage {
+      direction: ltr; margin: var(--sp-2) 0 var(--sp-3); padding: var(--sp-3) var(--sp-2);
+      border-top: 3px double var(--ink); border-bottom: 3px double var(--ink);
+      background: var(--paper); position: relative; overflow: hidden;
+    }
+    .ahmed-name-stage::after {
+      content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(208, 204, 154, 0.55), transparent);
+      transform: skewX(-20deg); animation: editorialSheen 4.2s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes editorialSheen { 0%, 15% { left: -60%; } 55%, 100% { left: 130%; } }
+    .kinetic-name {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px;
+      font-family: var(--font-en); font-size: clamp(2.4rem, 7vw, 4.8rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; color: var(--ink);
+    }
+    .k-letter {
+      display: inline-block; animation: letterWave 2.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.09s); transition: color 0.2s ease, transform 0.2s ease; cursor: default;
+    }
+    .k-letter.accent-letter { color: var(--primary); }
+    .k-letter:hover { color: var(--primary); transform: translateY(-8px) scale(1.1); }
+    .k-space { display: inline-block; width: 0.35em; }
+    @keyframes letterWave { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-7px); } 65% { transform: translateY(2px); } }
+    @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .credits-sub-en {
+      font-family: var(--font-meta); font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--ink-72); direction: ltr;
+      margin-bottom: var(--sp-4); animation: fadeSlideUp 0.8s ease 0.15s both;
+    }
+    .dua-card {
+      border: 2px solid var(--ink); background: var(--secondary-45);
+      padding: var(--sp-4); box-shadow: var(--frame-shadow); margin-bottom: var(--sp-4);
+      animation: fadeSlideUp 0.85s ease 0.25s both;
+    }
+    .dua-main {
+      margin: 0 0 var(--sp-2); font-family: var(--font-ar);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 700; color: var(--ink); line-height: 1.5;
+    }
+    .dua-sub { margin: 0; font-family: var(--font-ar); font-size: 1.02rem; color: var(--ink-72); line-height: 1.72; }
+    .credits-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: var(--sp-3); animation: fadeSlideUp 0.9s ease 0.35s both;
+    }
+    .dua-btn {
+      appearance: none; font-family: var(--font-ar); font-size: 1rem; font-weight: 700;
+      padding: 12px 24px; border: 2px solid var(--ink); background: var(--primary);
+      color: var(--paper); cursor: pointer; box-shadow: var(--frame-shadow);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .dua-btn:hover { background: var(--ink); transform: translateY(-2px); }
+    .dua-feedback { margin-top: var(--sp-3); min-height: 28px; font-family: var(--font-ar); font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .credits-stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--sp-3); margin-top: var(--sp-4); animation: fadeSlideUp 1s ease 0.45s both;
+    }
+    .credit-stat { border: 1.5px solid var(--ink); background: var(--paper); padding: var(--sp-3); text-align: center; }
+    .credit-stat-num { display: block; font-family: var(--font-en); font-size: 1.65rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+    .credit-stat-lbl { display: block; font-family: var(--font-meta); font-size: 0.8rem; font-weight: 700; color: var(--ink-72); margin-top: 4px; }
+    .ink-particle {
+      position: absolute; width: 10px; height: 10px; border: 1.5px solid var(--ink);
+      pointer-events: none; z-index: 20; animation: particleBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes particleBurst {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); }
+    }
+
+    .collapse-toggle-bar { margin-top: var(--sp-3); text-align: center; }
+    .gazette-footer {
+      margin-top: var(--sp-6); padding: var(--sp-4) var(--sp-3);
+      border-top: 4px double var(--ink); text-align: center;
+      font-family: var(--font-meta); font-size: 0.88rem; color: var(--ink-72); direction: ltr;
+    }
+    .gazette-footer strong { color: var(--primary); }
+
+    /* Top Dark Mode Toggle Button */
+    .theme-toggle-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1.5px solid var(--border-main);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--frame-shadow-sm);
+      direction: rtl;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .theme-toggle-btn:hover {
+      background: var(--tab-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Dark Mode Calm Surfaces, Borders & Contrast Refinements */
+    [data-theme="dark"] .top-utility-bar,
+    [data-theme="dark"] .masthead,
+    [data-theme="dark"] .editorial-sidebar,
+    [data-theme="dark"] .chapter-banner,
+    [data-theme="dark"] .study-section,
+    [data-theme="dark"] .micro-unit,
+    [data-theme="dark"] .lab-card,
+    [data-theme="dark"] .q-card,
+    [data-theme="dark"] .filter-panel,
+    [data-theme="dark"] .exam-group-card,
+    [data-theme="dark"] .radar-card,
+    [data-theme="dark"] .credits-stage,
+    [data-theme="dark"] .dua-card,
+    [data-theme="dark"] .credit-stat,
+    [data-theme="dark"] .opt-btn,
+    [data-theme="dark"] .btn-editorial,
+    [data-theme="dark"] .lab-btn,
+    [data-theme="dark"] .filter-chip,
+    [data-theme="dark"] .search-input,
+    [data-theme="dark"] .lab-stage,
+    [data-theme="dark"] .lab-readout,
+    [data-theme="dark"] .lab-metric,
+    [data-theme="dark"] .q-exp-drawer,
+    [data-theme="dark"] .callout-prereq,
+    [data-theme="dark"] .callout-tarek,
+    [data-theme="dark"] .built-by-kicker,
+    [data-theme="dark"] .dua-btn,
+    [data-theme="dark"] .score-badge,
+    [data-theme="dark"] .meta-pill,
+    [data-theme="dark"] .q-badge,
+    [data-theme="dark"] .micro-unit-slide,
+    [data-theme="dark"] .progress-track,
+    [data-theme="dark"] .editorial-table th,
+    [data-theme="dark"] .editorial-table td {
+      border-color: var(--border-main);
+    }
+
+    [data-theme="dark"] .masthead,
+    [data-theme="dark"] .editorial-sidebar,
+    [data-theme="dark"] .study-section,
+    [data-theme="dark"] .micro-unit,
+    [data-theme="dark"] .micro-ar,
+    [data-theme="dark"] .lab-card,
+    [data-theme="dark"] .q-card,
+    [data-theme="dark"] .filter-panel,
+    [data-theme="dark"] .exam-group-card,
+    [data-theme="dark"] .radar-card,
+    [data-theme="dark"] .credits-stage,
+    [data-theme="dark"] .ahmed-name-stage,
+    [data-theme="dark"] .toc-link,
+    [data-theme="dark"] .opt-btn,
+    [data-theme="dark"] .filter-chip,
+    [data-theme="dark"] .lab-btn,
+    [data-theme="dark"] .lab-readout,
+    [data-theme="dark"] .lab-metric,
+    [data-theme="dark"] .lab-slider-box,
+    [data-theme="dark"] .credit-stat,
+    [data-theme="dark"] .boundary-notice,
+    [data-theme="dark"] .essay-model,
+    [data-theme="dark"] .search-input {
+      background-color: var(--surface);
+    }
+
+    [data-theme="dark"] .section-chrome,
+    [data-theme="dark"] .sidebar-header,
+    [data-theme="dark"] .exam-group-header,
+    [data-theme="dark"] .credits-chrome,
+    [data-theme="dark"] .micro-unit-bar,
+    [data-theme="dark"] .micro-basmaga {
+      border-color: var(--border-main);
+    }
+
+    [data-theme="dark"] .sidebar-dots span { border-color: var(--ink-55); }
+    [data-theme="dark"] .progress-box,
+    [data-theme="dark"] .gazette-footer,
+    [data-theme="dark"] .ahmed-name-stage { border-color: var(--border-main); }
+
+    /* Warm Tinted Dark Active Buttons & Headers (Deepened Terracotta / Olive / Sage — Zero Gray!) */
+    [data-theme="dark"] .nav-tab.active,
+    [data-theme="dark"] .lab-btn.active,
+    [data-theme="dark"] .lab-btn.primary,
+    [data-theme="dark"] .btn-editorial.primary,
+    [data-theme="dark"] .dua-btn,
+    [data-theme="dark"] .meta-pill.tarek,
+    [data-theme="dark"] .q-badge.tarek,
+    [data-theme="dark"] .q-badge.hard,
+    [data-theme="dark"] .radar-card-head {
+      background-color: #93523b;
+      color: #fdf7f3;
+    }
+    [data-theme="dark"] .btn-editorial.primary:hover,
+    [data-theme="dark"] .dua-btn:hover {
+      background-color: #a96248;
+      color: #fdf7f3;
+    }
+
+    [data-theme="dark"] .checkpoint-header,
+    [data-theme="dark"] .lab-header,
+    [data-theme="dark"] .ticker-wrap,
+    [data-theme="dark"] .filter-chip.active {
+      background-color: var(--chrome-dark-bg);
+      color: var(--chrome-dark-text);
+      border-color: var(--border-main);
+    }
+    [data-theme="dark"] .checkpoint-count { color: var(--accent); }
+    [data-theme="dark"] .basmaga-tag {
+      background-color: #3c4424;
+      color: #f5ece6;
+      border: 1px solid var(--border-main);
+    }
+    [data-theme="dark"] .lab-badge,
+    [data-theme="dark"] .lab-btn.accent {
+      background-color: #3c4424;
+      color: #f5ece6;
+    }
+    [data-theme="dark"] .opt-btn.selected-correct {
+      background-color: #3f4b25;
+      color: #f5ece6;
+    }
+    [data-theme="dark"] .opt-btn.selected-wrong {
+      background-color: #82422d;
+      color: #fdf7f3;
+    }
+    [data-theme="dark"] .opt-btn.reveal-correct {
+      background-color: rgba(180, 194, 124, 0.22);
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .ahmed-name-stage::after {
+      background: linear-gradient(90deg, transparent, rgba(217, 146, 120, 0.18), transparent);
+    }
+
+    /* Dark Mode Auto-Adaptation for All 9 Interactive SVG Labs & Credits Constellation */
+    [data-theme="dark"] .lab-stage svg rect[fill="#f9f4f1"] { fill: #24201c; }
+    [data-theme="dark"] .lab-stage svg rect[fill="#d0cc9a"] { fill: #322c24; }
+    [data-theme="dark"] .lab-stage svg rect[fill="#bbc686"] { fill: #343d27; }
+    [data-theme="dark"] .lab-stage svg rect[fill="#af6d55"] { fill: #8c4f3b; }
+    [data-theme="dark"] .lab-stage svg polygon[fill="#bbc686"] { fill: #343d27; }
+    [data-theme="dark"] .lab-stage svg [stroke="#110908"] { stroke: rgba(235, 228, 220, 0.45); }
+    [data-theme="dark"] .lab-stage svg [stroke="#af6d55"] { stroke: #d9987e; }
+    [data-theme="dark"] .lab-stage svg text[fill="#110908"] { fill: #ebe4dc; }
+    [data-theme="dark"] .lab-stage svg text[fill="#af6d55"] { fill: #e3a288; }
+    [data-theme="dark"] .lab-stage svg text[fill="#f9f4f1"] { fill: #fdf8f4; }
+    [data-theme="dark"] .credits-bg-svg [stroke="#110908"] { stroke: rgba(235, 228, 220, 0.34); }
+    [data-theme="dark"] .credits-bg-svg [stroke="#af6d55"] { stroke: #d9987e; }
+    [data-theme="dark"] .credits-bg-svg circle[stroke="#110908"] { stroke: rgba(235, 228, 220, 0.55); }
+
+    .q-badge.hard { background: var(--primary); color: var(--paper); }
+    .os-ring { transform-box: fill-box; transform-origin: center; animation: osSpin 42s linear infinite; }
+    .os-ring.slow { animation-direction: reverse; animation-duration: 58s; }
+    @keyframes osSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* Structured & Organized English Summary Layout (Zero Walls of Text!) */
+    .micro-en-body {
+      width: 100%;
+      font-family: var(--font-en);
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--ink);
+      direction: ltr;
+      text-align: left;
+    }
+    .en-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .en-list li {
+      margin-bottom: 6px;
+    }
+    .en-list li:last-child { margin-bottom: 0; }
+    .en-list strong { color: var(--ink); }
+    .en-list code, .en-mini-table code {
+      font-family: 'Saira Condensed', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border: 1px solid var(--ink-20);
+      background: var(--paper);
+      color: var(--primary);
+    }
+    .en-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .en-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    .en-subhead {
+      font-family: var(--font-meta);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--ink-20);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+    }
+    .en-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--paper);
+    }
+    .en-mini-table th, .en-mini-table td {
+      border: 1px solid var(--border-main);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .en-mini-table th {
+      background: var(--secondary-45);
+      font-family: var(--font-meta);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+    .en-mini-table-wrap { width: 100%; overflow-x: auto; }
+    .cloud-float { animation: cloudDrift 6s ease-in-out infinite; }
+    .cloud-float.slow { animation-duration: 9s; animation-direction: reverse; }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* =========================================================================
+       UPGRADED STRUCTURED ARABIC EXPLANATION, BASMAGA GRID & EXAM TRAPS CHECKLIST
+       ========================================================================= */
+    .ar-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .ar-block {
+      border: 1px solid var(--ink-20);
+      border-inline-start: 4px solid var(--primary);
+      background: var(--secondary-25);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+    }
+    .ar-block-title {
+      font-family: var(--font-ar);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--ink-20);
+    }
+    .ar-block-content {
+      font-family: var(--font-ar);
+      font-size: 0.98rem;
+      line-height: 1.82;
+      color: var(--ink);
+    }
+    .ar-block-content ul, .ar-block-content ol {
+      margin: 4px 0 0;
+      padding-inline-start: 20px;
+    }
+    .ar-block-content li { margin-bottom: 6px; }
+    .ar-block-content li:last-child { margin-bottom: 0; }
+    .ar-example {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--paper);
+      border: 1px solid var(--ink-20);
+      border-inline-start: 3px solid var(--accent);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    /* Structured Basmaga Summary Grid */
+    .micro-basmaga {
+      padding: 12px var(--sp-3);
+      background: var(--accent-20);
+      border-top: 2px solid var(--border-main);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .basmaga-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .basmaga-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 7px;
+      width: 100%;
+    }
+    @media (min-width: 720px) {
+      .basmaga-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .basmaga-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-main);
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .basmaga-bullet {
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Structured Dr. Exam Traps Checklist */
+    .callout-tarek {
+      margin: var(--sp-4) 0 0;
+      padding: var(--sp-3);
+      background: var(--primary-10);
+      border: 2px solid var(--border-main);
+      border-inline-start: 6px solid var(--primary);
+      box-shadow: var(--frame-shadow-sm);
+    }
+    .callout-tarek .callout-head {
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ink-20);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .trap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-main);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .trap-tag {
+      flex-shrink: 0;
+      font-family: var(--font-meta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--border-main);
+      direction: ltr;
+      margin-top: 2px;
+    }
+    .trap-tag.warn {
+      background: var(--secondary);
+      color: var(--ink);
+    }
+    [data-theme="dark"] .ar-block {
+      background-color: var(--secondary-25);
+      border-color: var(--border-main);
+      border-inline-start-color: var(--primary);
+    }
+    [data-theme="dark"] .ar-example {
+      background-color: var(--surface);
+      border-color: var(--border-main);
+      border-inline-start-color: var(--accent);
+    }
+    [data-theme="dark"] .basmaga-item,
+    [data-theme="dark"] .trap-item {
+      background-color: var(--surface);
+      border-color: var(--border-main);
+    }
+    [data-theme="dark"] .trap-tag {
+      background-color: #93523b;
+      color: #fdf7f3;
+    }
+    [data-theme="dark"] .trap-tag.warn {
+      background-color: #3c4424;
+      color: #f5ece6;
+    }
+
+
+    /* Verbatim Slide Archival List & Practical Zero-to-Hero Box (100% Locked Gazette Palette) */
+    .verbatim-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--ink);
+      direction: ltr;
+      text-align: left;
+    }
+    .verbatim-list li {
+      padding-left: 10px;
+      border-left: 2.5px solid var(--primary);
+    }
+    .verbatim-list li:first-child { font-weight: 700; }
+    .ar-practical {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--accent-20);
+      border: 1.5px solid var(--border-main);
+      border-inline-start: 4px solid var(--accent);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+    [data-theme="dark"] .ar-practical {
+      background-color: var(--secondary-45);
+      border-color: var(--border-main);
+      border-inline-start-color: var(--accent);
+    }
+
+
+
+    /* Code Snippet & Mock Exam Utility Styling (Strictly Locked Gazette Palette) */
+    .code-snippet-box {
+      margin: 8px 0 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-main);
+      border-left: 4px solid var(--primary);
+      font-family: 'Saira Condensed', monospace;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink);
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .opt-btn.mock-selected {
+      background: var(--secondary);
+      border-width: 2px;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .opt-btn.mock-selected {
+      background-color: #423e24;
+      color: #f5ece6;
+      border-color: var(--accent);
+    }
+    .mock-summary-banner {
+      border: 2px solid var(--border-main);
+      background: var(--accent-35);
+      padding: var(--sp-4);
+      margin-bottom: var(--sp-4);
+      box-shadow: var(--frame-shadow);
+      text-align: center;
+    }
+    .mock-big-score {
+      font-family: var(--font-en);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+      direction: ltr;
+    }
+    .interactive-svg-click { cursor: crosshair; }
+
+
+    /* Focused Quiz Revision Components: Collapsible Accordions, Flashcards & Question Jump Pills (100% Locked Gazette Palette) */
+    .rev-acc {
+      border: 1.5px solid var(--border-main);
+      background: var(--surface);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .rev-acc-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--secondary-45);
+      border-bottom: 1.5px solid transparent;
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+      transition: background 0.14s ease;
+    }
+    .rev-acc-summary::-webkit-details-marker { display: none; }
+    .rev-acc-summary:hover { background: var(--secondary); }
+    .rev-acc[open] > .rev-acc-summary { border-bottom-color: var(--border-main); }
+    .rev-acc-summary .acc-chevron {
+      font-family: var(--font-meta);
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      border: 1px solid var(--border-main);
+      background: var(--surface);
+      color: var(--primary);
+      direction: ltr;
+      flex-shrink: 0;
+    }
+    .rev-acc[open] > .rev-acc-summary .acc-chevron::after { content: " ▲"; }
+    .rev-acc:not([open]) > .rev-acc-summary .acc-chevron::after { content: " ▼"; }
+    .rev-acc-body {
+      padding: 16px;
+      background: var(--surface);
+    }
+
+    /* Highlighted Memorize Rule Banner */
+    .memo-rule-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--accent-35);
+      border: 1.5px solid var(--border-main);
+      border-inline-start: 5px solid var(--primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .trap-alert-box {
+      margin-top: 8px;
+      padding: 9px 14px;
+      background: var(--primary-16);
+      border: 1.5px solid var(--border-main);
+      border-inline-start: 5px solid var(--primary);
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* Interactive Memorization Flashcard */
+    .flashcard-wrap {
+      border: 2px solid var(--border-main);
+      background: var(--surface);
+      box-shadow: var(--frame-shadow);
+      overflow: hidden;
+      margin: 18px 0 24px;
+    }
+    .flashcard-top {
+      padding: 8px 16px;
+      background: var(--chrome-dark-bg);
+      color: var(--chrome-dark-text);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-meta);
+      font-size: 0.88rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .flashcard-face {
+      padding: 28px 20px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      background: var(--secondary-25);
+      transition: background 0.15s ease;
+    }
+    .flashcard-face.flipped {
+      background: var(--accent-20);
+    }
+    .flashcard-kicker {
+      font-family: var(--font-meta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+    }
+    .flashcard-text {
+      font-family: var(--font-ar);
+      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+    .flashcard-controls {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--border-main);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Quick Jump Pills for the 18 Questions */
+    .q-jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 0;
+      direction: ltr;
+    }
+    .q-jump-pill {
+      appearance: none;
+      text-decoration: none;
+      font-family: var(--font-meta);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1.5px solid var(--border-main);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .q-jump-pill:hover { background: var(--secondary); }
+    .q-jump-pill.is-marked { background: var(--primary); color: var(--on-primary); }
+    .q-jump-pill.is-done { background: var(--accent-35); }
+
+    /* Answer Pill Badge */
+    .ans-pill-true {
+      display: inline-block;
+      padding: 2px 12px;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: 1.5px solid var(--border-main);
+      font-family: var(--font-meta);
+      font-size: 0.9rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .ans-pill-false {
+      display: inline-block;
+      padding: 2px 12px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1.5px solid var(--border-main);
+      font-family: var(--font-meta);
+      font-size: 0.9rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .q18-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="gazette-shell-top">
+    <div class="top-utility-bar">
+      <span>WEBGL QUIZ REVISION • BILINGUAL SUMMARY • 18 PREVIOUS + 30 BASMAGA PRACTICE Qs</span>
+      <span id="global-score-pill">QUIZ PROGRESS: 0 / 48 ANSWERED</span>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+        <span id="theme-toggle-icon">🌙</span>
+        <span id="theme-toggle-label">الوضع الليلي</span>
+      </button>
+    </div>
+  </div>
+
+  <header class="masthead" aria-label="WebGL Quiz Revision Hero">
+    <div class="masthead-bg" aria-hidden="true">
+      <img class="masthead-bg-img" src="https://raw.githubusercontent.com/psA7med/Graphics_quiz/refs/heads/main/%D9%84%D9%85%D8%B3%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9%20%D8%A8%D9%8A%D9%86%20%D9%8A%D8%AF%D9%8A%D9%86%20retro.png" alt="لمسة رقمية بين يدين retro" loading="eager" decoding="async" />
+    </div>
+    <div class="masthead-overlay">
+      <div class="masthead-kicker">WEBGL QUIZ REVISION • BILINGUAL SUMMARY • INSTANT BASMAGA GUIDE</div>
+      <h1 class="masthead-title">WebGL Quiz Revision</h1>
+      <p class="masthead-subtitle">الخلاصة السريعة بالإنجليزي والمصري — كود المكعب والنقاط + الـ 18 سؤال السابقين + 30 سؤال تدريب بالبصمجة</p>
+    </div>
+  </header>
+
+  <div class="gazette-shell">
+    <nav class="quick-links-wrap" aria-label="Primary Navigation">
+      <div class="quick-links-label">
+        <span>QUIZ REVISION PATH • البساطة والفهم السريع والبصمجة</span>
+        <span class="font-meta">ENGLISH KEYWORDS + EGYPTIAN ARABIC SUMMARY</span>
+      </div>
+      <div class="quick-links-grid" id="main-nav">
+        <button class="nav-tab active" data-view="terms">
+          <div>
+            <span class="tab-title">1. WebGL Core Terms</span>
+            <span class="tab-sub">المصطلحات المهمة EN + مصري</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="cube">
+          <div>
+            <span class="tab-title">2. Wireframe Cube</span>
+            <span class="tab-sub">الخلاصة • 6 PARTS + 3D LAB</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="points">
+          <div>
+            <span class="tab-title">3. Interactive Points</span>
+            <span class="tab-sub">الخلاصة • 3 PARTS + LAB</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="prev18">
+          <div>
+            <span class="tab-title">4. Previous Quiz (18)</span>
+            <span class="tab-sub">★ ALL 18 VERBATIM + بصمجة</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="p30">
+          <div>
+            <span class="tab-title">5. 30 Quiz Practice ★</span>
+            <span class="tab-sub">20 T/F + 10 MCQ + بصمجة</span>
+          </div>
+          <span class="tab-arrow">★</span>
+        </button>
+        <button class="nav-tab" data-view="memo">
+          <div>
+            <span class="tab-title">6. Memorization Sheet</span>
+            <span class="tab-sub">24 RULES + 12 FLASHCARDS</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="compare">
+          <div>
+            <span class="tab-title">7. Cube vs Points</span>
+            <span class="tab-sub">مقارنة سريعة بين المشروعين</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="whatif">
+          <div>
+            <span class="tab-title">8. What Happens If?</span>
+            <span class="tab-sub">8 تمارين تغيير قيم الكود</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="app-root"></main>
+
+    <footer class="gazette-footer">
+      WEBGL QUIZ REVISION GAZETTE • <strong>BUILT BY AHMED ALI</strong> • BILINGUAL SUMMARY + 18 PREVIOUS QUIZ Qs + 30 BASMAGA PRACTICE Qs + FLASHCARDS
+    </footer>
+  </div>
+
+  <script>
+    const APP_DATA = {"coreTerms": [{"group": "1. Drawing Space & Coordinates — مساحة الرسم والإحداثيات", "badge": "4 TERMS", "open": true, "items": [["Canvas & WebGL Context", "لوحة الرسم وسياق WebGL", "HTML <code>&lt;canvas&gt;</code> is the drawing area; <code>canvas.getContext(\"webgl\")</code> opens GPU rendering on it.", "الـ Canvas هي ورقة الرسم، و <code>getContext(\"webgl\")</code> بيفتح أداة الرسم على كارت الشاشة.", "Cube = 600×600 | Points = 600×800"], ["Clip Space [-1, 1]", "مساحة القصّ (الحدود المرئية)", "Visible WebGL range is strictly <code>[-1, 1]</code> on X and Y; center is <code>(0, 0)</code>. Anything outside is clipped (invisible).", "حدود الشاشة المرئية في WebGL من <code>-1</code> لـ <code>+1</code> بس، والمركز <code>(0, 0)</code>. أي نقطة بره <code>[-1, 1]</code> مبتظهرش!", "Outside [-1, 1] = NOT visible (FALSE لو قال still appear!)"], ["Screen Pixels vs. WebGL Coordinates", "إحداثيات الشاشة مقابل WebGL", "Screen: <code>(0,0)</code> at top-left, X→ right, <strong>Y↓ downward</strong>. WebGL: <code>(0,0)</code> at center, X→ right, <strong>Y↑ upward</strong>.", "في الشاشة X يمين و <strong>Y لتحت ↓</strong>. في WebGL X يمين و <strong>Y لفوق ↑</strong> — عشان كده بنقلب Y بس ومش بنقلب X!", "X = NO flip | Y = FLIP (Screen Y↓, WebGL Y↑)"], ["Vertex & Coordinates (2D / 3D)", "الرأس والإحداثيات", "A <strong>Vertex</strong> is a corner/point defined by coordinates: <code>(x, y)</code> in 2D or <code>(x, y, z)</code> in 3D.", "الـ Vertex هي نقطة زاوية. المكعب فيه <strong>8 Vertices (A–H)</strong> في 3D، وكل ضغطة ماوس في مشروع النقط = <strong>1 Vertex</strong>.", "Cube = 8 Vertices, 12 Edges, 24 linePositions endpoints"]]}, {"group": "2. GPU, Shaders & GLSL — كارت الشاشة والشيدرز (مضمونة في الكويز!)", "badge": "4 TERMS", "open": false, "items": [["CPU vs. GPU", "المعالج العادي مقابل كارت الشاشة", "<strong>CPU</strong> runs JavaScript code (loops, mouse math, cube projection). <strong>GPU</strong> runs Shaders to draw pixels fast.", "الـ JavaScript (وحسابات الإسقاط في المكعب!) شغالة على الـ <strong>CPU</strong>. أما الـ Shaders فشغالة على الـ <strong>GPU</strong>.", "Cube projection math = CPU (JS), NOT GPU shaders!"], ["WebGL Shaders (2 Types • GLSL)", "الشيدرز في WebGL ولغتها", "WebGL has exactly <strong>2 shader types</strong> (Vertex + Fragment), written in <strong>GLSL</strong> (C-like syntax), NOT JavaScript.", "في WebGL فيه <strong>نوعين بس</strong> من الـ Shaders، ومكتوبين بلغة <strong>GLSL</strong> (مش JavaScript!).", "2 types ONLY (not 3!) • GLSL (not JavaScript!)"], ["Vertex Shader", "شيدر الرؤوس (الموقع + الحجم)", "Runs once per vertex. Sets final position in <code>gl_Position</code> and (for points) sets pixel size in <code>gl_PointSize</code>.", "بيشتغل لكل نقطة: بيحدد <strong>مكانها</strong> (<code>gl_Position</code>) و<strong>حجمها</strong> (<code>gl_PointSize</code> في مشروع النقط).", "Position + Size (gl_PointSize) = Vertex Shader ONLY!"], ["Fragment Shader", "شيدر الألوان (تلوين كل بيكسل)", "Runs for every pixel (fragment) covered by a shape. Sets pixel color in <code>gl_FragColor</code> — CANNOT change point size!", "بيشتغل لكل بيكسل جوه الشكل ويديه لون (<code>gl_FragColor</code>) بس — وميقدرش يغيّر حجم النقطة!", "Color ONLY (gl_FragColor) • Size 10 → runs for many pixels!"]]}], "cube": [{"id": "c1", "title": "1. Setup: Canvas, Viewport & Clear Color", "lines": "Lines 8–22", "open": true, "code": "<canvas id=\"glCanvas\" width=\"600\" height=\"600\"></canvas>\nconst gl = canvas.getContext(\"webgl\");\ngl.viewport(0, 0, canvas.width, canvas.height);\ngl.clearColor(135 / 255, 206 / 255, 235 / 255, 1.0);", "en": "• <strong>Canvas:</strong> 600×600 pixels.<br>• <code>gl.viewport(0, 0, w, h)</code>: maps Clip Space <code>[-1, 1]</code> to full canvas.<br>• <code>gl.clearColor(135/255, 206/255, 235/255, 1.0)</code>: sets <strong>Sky Blue</strong> background (RGB divided by 255 because WebGL uses <code>[0.0, 1.0]</code>).", "ar": "بنفتح WebGL على لوحة <code>600×600</code>، نحدد مساحة الرسم كلها بـ <code>viewport</code>، ونجهّز لون الخلفية <strong>أزرق سماوي</strong> بقسمة ألوان RGB على <code>255</code>.", "basmaga": "خلفية المكعب = Sky Blue بـ clearColor • ألوان WebGL دايماً [0.0, 1.0]!"}, {"id": "c2", "title": "2. Cube Geometry: 8 Vertices (A–H) & 12 Edges", "lines": "Lines 28–58", "open": false, "code": "const vertices = {\n  A:[-1,-1,-1], B:[1,-1,-1], C:[-1,1,-1], D:[1,1,-1], // Back (z=-1)\n  E:[-1,-1, 1], F:[1,-1, 1], G:[-1,1, 1], H:[1,1, 1]  // Front (z=+1)\n};\nconst edges = [\n  [\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\"],[\"G\",\"H\"],\n  [\"A\",\"C\"],[\"B\",\"D\"],[\"E\",\"G\"],[\"F\",\"H\"],\n  [\"A\",\"E\"],[\"C\",\"G\"],[\"B\",\"F\"],[\"D\",\"H\"]\n];", "en": "• <strong>8 Vertices (A–H):</strong> 4 back corners (<code>z = -1</code>) + 4 front corners (<code>z = +1</code>).<br>• <strong>12 Edges:</strong> Pairs of vertex names connecting the corners (4 along X, 4 along Y, 4 along Z).<br>• Every vertex is shared by <strong>3 edges</strong> (<code>8 × 3 = 24</code> edge endpoints).", "ar": "المكعب فيه <strong>8 زوايا (A–H)</strong> و <strong>12 ضلع (Edges)</strong>؛ وكل زاوية مشتركة في 3 أضلاع بالظبط.", "basmaga": "8 Vertices + 12 Edges → كل Vertex تتكرر 3 مرات (8 × 3 = 24 endpoint)!"}, {"id": "c3", "title": "3. Camera, Vector Subtraction & Perspective Projection (CPU!)", "lines": "Lines 64–90", "open": false, "code": "const camera = [2, 3, 10];\nfunction subtract(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }\nfunction projectPoint(point) {\n  const relative = subtract(point, camera);\n  const [x, y, z] = relative;\n  if (Math.abs(z) < 0.0001) throw new Error(\"Too close\");\n  return [x / z, y / z];\n}", "en": "• <strong>Camera:</strong> <code>[2, 3, 10]</code>.<br>• <code>subtract(point, camera)</code>: shifts 3D point relative to camera.<br>• <strong>Perspective Projection:</strong> <code>[x / z, y / z]</code> — smaller <code>|z|</code> (closer camera) → <strong>larger</strong> cube!<br>• Runs in <strong>JavaScript on the CPU</strong> (NOT in GPU shaders!).", "ar": "بنطرح مكان الكاميرا من النقطة ونقسم <code>x/z</code> و <code>y/z</code> عشان القريب يبان أكبر والبعيد أصغر — وكل ده بيتحسب بـ <strong>JS على الـ CPU</strong> مش في الـ Shaders!", "basmaga": "Camera z=10 → z=5 = المكعب يكبر (★ #6) • الإسقاط على CPU مش GPU (★ #8)!"}, {"id": "c4", "title": "4. Clip Space, Aspect Ratio & linePositions (24 Positions = 48 Floats)", "lines": "Lines 97–122", "open": false, "code": "function toClipSpace(point2D) {\n  const scale = 1;\n  return [point2D[0] * scale * canvas.height / canvas.width, point2D[1] * scale];\n}\nconst linePositions = [];\nfor (const [startName, endName] of edges) {\n  // project start3D & end3D → toClipSpace → push 4 floats per edge\n  linePositions.push(startClip[0], startClip[1], endClip[0], endClip[1]);\n}", "en": "• <code>toClipSpace</code>: adjusts X by <code>canvas.height / canvas.width</code> (Aspect Ratio fix).<br>• Loop runs <strong>12 times</strong> (once per edge), pushing <strong>2 projected positions (4 floats)</strong> each time.<br>• Final <code>linePositions</code>: <strong>24 positions = 48 floats</strong> (NOT 12 positions!).", "ar": "الحلقة بتلف على الـ 12 ضلع وتخزن نقطتين (4 أرقام) لكل ضلع ← النتيجة في <code>linePositions</code> هي <strong>24 موضع (48 رقم)</strong> مش 12!", "basmaga": "linePositions = 24 positions (48 floats) — لو قال 12 positions = FALSE (★ #11)!"}, {"id": "c5", "title": "5. Shaders (GLSL), Compile, Link, GPU Buffer & vertexAttribPointer", "lines": "Lines 128–226", "open": false, "code": "// Vertex Shader (GLSL):   gl_Position = vec4(aPosition, 0.0, 1.0);\n// Fragment Shader (GLSL): gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); // Black lines\n\n// Compile & Link → Upload GPU Buffer (Float32Array) → Connect Attribute:\ngl.bufferData(gl.ARRAY_BUFFER, new Float32Array(linePositions), gl.STATIC_DRAW);\ngl.enableVertexAttribArray(positionLocation);\ngl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);", "en": "• <strong>2 Shaders (GLSL):</strong> Vertex takes <code>vec2 aPosition</code> → <code>gl_Position</code>; Fragment outputs <strong>black</strong> <code>vec4(0,0,0,1)</code>.<br>• <strong>GPU Buffer:</strong> <code>createBuffer</code> → <code>bindBuffer</code> → <code>bufferData(Float32Array)</code>.<br>• <code>vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)</code>: <strong><code>2</code> = each vertex has 2 components (x, y)</strong>; <code>stride = 0</code>; <code>offset = 0</code>.", "ar": "بنترجم الشيدرين (GLSL) ونرفع الـ 48 رقم لـ GPU Buffer، والرقم <strong>2</strong> في <code>vertexAttribPointer</code> معناه كل Vertex ليه <strong>مكوّنين (x, y)</strong>.", "basmaga": "الرقم 2 في vertexAttribPointer = Each vertex has 2 components (★ Q2)!"}, {"id": "c6", "title": "6. Clear & Draw with gl.LINES (24 Positions → 12 Independent Segments)", "lines": "Lines 232–234", "open": false, "code": "gl.clear(gl.COLOR_BUFFER_BIT);\ngl.drawArrays(gl.LINES, 0, linePositions.length / 2); // 48 / 2 = 24 vertices", "en": "• <code>gl.clear(gl.COLOR_BUFFER_BIT)</code>: paints the Sky Blue background.<br>• <code>gl.drawArrays(gl.LINES, 0, 24)</code>: pairs every 2 consecutive positions (0–1, 2–3, ..., 22–23) into <strong>12 independent line segments</strong>.", "ar": "نمسح اللوحة بالسماوي، ثم <code>gl.LINES</code> ياخد الـ 24 موضع اتنين اتنين ويرسم <strong>12 خط مستقل</strong> (حواف المكعب).", "basmaga": "gl.LINES + 24 positions = 12 independent segments (★ Q1) • count = length / 2!"}], "points": [{"id": "p1", "title": "1. Canvas (600×800), Shaders (gl_PointSize = 20.0 & Red Color) & Black Clear", "lines": "Lines 8–95", "open": true, "code": "<canvas id=\"glCanvas\" width=\"600\" height=\"800\"></canvas>\n// Vertex Shader (GLSL):   gl_Position = a_Position;  gl_PointSize = 20.0;\n// Fragment Shader (GLSL): gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); // Red\n\ngl.clearColor(0.0, 0.0, 0.0, 1.0); // Black background\ngl.clear(gl.COLOR_BUFFER_BIT);", "en": "• <strong>Canvas:</strong> 600×800, cleared to <strong>Black</strong>.<br>• <strong>Vertex Shader:</strong> sets <code>gl_Position</code> AND <strong><code>gl_PointSize = 20.0</code></strong> (20×20 pixel square).<br>• <strong>Fragment Shader:</strong> runs for every pixel in that square and sets <strong>Red</strong> <code>vec4(1,0,0,1)</code> — CANNOT change point size!", "ar": "لوحة <code>600×800</code> خلفيتها سوداء. الـ <strong>Vertex Shader</strong> بيحدد مكان النقطة وحجمها (<code>20.0</code>)، والـ <strong>Fragment Shader</strong> بيلوّن كل بيكسل فيها بالأحمر بس!", "basmaga": "gl_PointSize في Vertex Shader فقط (★ #4) • الحجم الكبير يشغّل Fragment Shader لبيكسلات كتير (★ #7)!"}, {"id": "p2", "title": "2. Mouse Click Conversion: clientX/Y, getBoundingClientRect & Why Y Is Flipped!", "lines": "Lines 100–114", "open": false, "code": "canvas.onmousedown = function(ev) { click(ev); };\nfunction click(ev) {\n  var x = ev.clientX, y = ev.clientY;\n  var rect = ev.target.getBoundingClientRect();\n  x = ( x - rect.left - canvas.width / 2 ) / ( canvas.width / 2 );\n  y = ( canvas.height / 2 - ( y - rect.top ) ) / ( canvas.height / 2 );", "en": "• <code>getBoundingClientRect()</code>: subtracts <code>rect.left/top</code> to get pixel coordinates inside the canvas.<br>• <strong>X is NOT flipped:</strong> both Screen X and WebGL X grow right →.<br>• <strong>Y IS flipped:</strong> Screen Y grows <strong>downward ↓</strong>, WebGL Y grows <strong>upward ↑</strong>.<br>• Dynamic division by <code>width/2</code> &amp; <code>height/2</code> → <strong>any canvas size (400×400 or 800×800) always maps to [-1, 1]</strong>!", "ar": "نطرح <code>rect.left/top</code> عشان نبقى جوه اللوحة. <strong>مش بنقلب X</strong> (الاتنين يمين →)، لكن <strong>بنقلب Y</strong> لأن الشاشة لتحت ↓ و WebGL لفوق ↑. وبسبب القسمة على <code>width/2</code> و <code>height/2</code>، أي مقاس Canvas يطلع دايماً بين <code>-1</code> و <code>+1</code>!", "basmaga": "X لا يُقلب (★ #3) • Y يُقلب لأن Screen Y↓ و WebGL Y↑ (★ #9, #14) • أي مقاس يدي [-1, 1] (★ #13)!"}, {"id": "p3", "title": "3. g_points Array, push(), gl.clear(), vertexAttrib4f & gl.POINTS Redraw Loop", "lines": "Lines 104, 116–128", "open": false, "code": "var g_points = [];\n// inside click(ev):\ng_points.push(x);  g_points.push(y);\ngl.clear(gl.COLOR_BUFFER_BIT);\nvar len = g_points.length;\nfor (var i = 0; i < len; i += 2) {\n  gl.vertexAttrib4f(a_Position, g_points[i], g_points[i + 1], 0.0, 1.0);\n  gl.drawArrays(gl.POINTS, 0, 1);\n}", "en": "• <code>g_points</code> (outside <code>click()</code>): flat array storing all clicks <code>[x0, y0, x1, y1, ...]</code> via <code>push()</code>.<br>• Every click clears the canvas with <code>gl.clear()</code>, then loops with <strong><code>i += 2</code></strong> to redraw ALL stored points.<br>• Uses <strong><code>gl.vertexAttrib4f</code></strong> (no GPU buffer!) + <code>gl.drawArrays(gl.POINTS, 0, 1)</code>.", "ar": "كل ضغطة نحفظ <code>x, y</code> في <code>g_points</code> بـ <code>push()</code>، نمسح اللوحة بـ <code>gl.clear()</code>، ونلف بـ <code>i += 2</code> نعيد رسم كل النقط القديمة والجديدة بـ <code>vertexAttrib4f</code> و <code>gl.POINTS</code> عشان القديم ميختفيش!", "basmaga": "لا يوجد GPU Buffer هنا! بنستخدم g_points + push() + i += 2 + vertexAttrib4f + gl.POINTS!"}], "prev18": [{"id": "PQ-01", "part": "TF", "num": "1", "dup": null, "q": "1. A point whose computed position lies outside [-1, 1] would still appear on the canvas.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>outside [-1, 1] + still appear</strong> ← <strong>FALSE فوراً!</strong> | لو قال <em>would NOT appear / clipped</em> ← TRUE.", "enFact": "WebGL Clip Space is strictly [-1, 1]; anything outside is clipped and invisible.", "ar": "حدود الرؤية في WebGL من -1 لـ +1 بس، فأي نقطة بره المدى ده مبتظهرش على الـ Canvas.", "code": "Wireframe_Cube (toClipSpace) & Interactive_Points (Lines 113–114)"}, {"id": "PQ-02", "part": "TF", "num": "2", "dup": "مكرر في سؤال 12", "q": "2. If the quadrant-color rule were changed in the code, points that were already on the canvas would instantly change color while the page stays open.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>changed in the code + instantly while page stays open</strong> ← <strong>FALSE فوراً!</strong> | لازم Save + Reload.", "enFact": "Editing code in the file does NOT update an already-open page instantly; you must reload.", "ar": "تعديل الكود في الملف مبيغيّرش الصفحة المفتوحة لحظياً (instantly) — لازم تحفظ وتعمل Reload.", "code": "Interactive_Points (Lines 31–35: fragmentShaderSource compiles once on page load)"}, {"id": "PQ-03", "part": "TF", "num": "3", "dup": null, "q": "3. The x-coordinate must be flipped when converting a mouse position, because pixel x grows downward on the screen while WebGL's x grows upward.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>x-coordinate must be flipped</strong> ← <strong>FALSE فوراً!</strong> | X أفقي ويزيد يمين → في الاتنين ومش بيتقلب أبداً!", "enFact": "X grows right in both screen pixels and WebGL, so X is NEVER flipped (only Y is flipped).", "ar": "غلطتين: X أفقي مش رأسي، وبيزيد يمين في الشاشة وفي WebGL فمش بنقلب X أبداً!", "code": "Interactive_Points (Line 113): x = (x - rect.left - canvas.width/2) / (canvas.width/2)"}, {"id": "PQ-04", "part": "TF", "num": "4", "dup": null, "q": "4. The fragment shader can change the size of the drawn points, since it decides what each pixel looks like.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>fragment shader + change the size</strong> ← <strong>FALSE فوراً!</strong> | لو قال <em>vertex shader sets point size</em> ← TRUE.", "enFact": "gl_PointSize is set ONLY in the Vertex Shader; Fragment Shader only sets pixel color (gl_FragColor).", "ar": "الـ Fragment Shader بيلوّن البيكسل بس؛ حجم النقطة (gl_PointSize) في الـ Vertex Shader فقط!", "code": "Interactive_Points (Line 26 in Vertex Shader): gl_PointSize = 20.0;"}, {"id": "PQ-05", "part": "TF", "num": "5", "dup": null, "q": "5. There are three types of shaders in WebGL.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>three types of shaders</strong> ← <strong>FALSE فوراً!</strong> | لو قال <em>two types (Vertex & Fragment)</em> ← TRUE.", "enFact": "WebGL has only TWO shader types: Vertex Shader and Fragment Shader.", "ar": "WebGL فيه نوعين بس من الـ Shaders (Vertex و Fragment) مش تلاتة!", "code": "Both files: gl.VERTEX_SHADER & gl.FRAGMENT_SHADER only"}, {"id": "PQ-06", "part": "TF", "num": "6", "dup": null, "q": "6. If the camera moved from z = 10 to z = 5, the cube would appear larger.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>z = 10 to z = 5 (قربت) + larger</strong> ← <strong>TRUE فوراً!</strong> | لو قال <em>smaller</em> أو بعدت لـ z=20 وقال larger ← FALSE.", "enFact": "Moving closer (z = 10 → 5) decreases |z| in x/z and y/z, making the projected cube larger.", "ar": "الكاميرا قربت من 10 لـ 5، فالمقام z في القسمة صِغر ← المكعب يظهر أكبر!", "code": "Wireframe_Cube (Lines 64 & 89): camera = [2,3,10]; return [x/z, y/z];"}, {"id": "PQ-07", "part": "TF", "num": "7", "dup": null, "q": "7. A point drawn with a size of 10 can cause the fragment shader to run for many pixels, not just one.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>size of 10 + fragment shader runs for many pixels</strong> ← <strong>TRUE فوراً!</strong> | لو قال <em>only one pixel</em> ← FALSE.", "enFact": "A point of size 10 covers up to a 10×10 pixel square (100 fragments), running the fragment shader per pixel.", "ar": "نقطة حجمها 10 = مربع 10×10 بيكسل (حتى 100 بيكسل)، فـ Fragment Shader يشتغل لكل واحد فيهم!", "code": "Interactive_Points (Lines 26 & 33): gl_PointSize & gl_FragColor"}, {"id": "PQ-08", "part": "TF", "num": "8", "dup": null, "q": "8. The perspective projection math is performed by the shaders on the GPU.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>perspective projection + performed by shaders on GPU</strong> ← <strong>FALSE فوراً!</strong> | لو قال <em>JavaScript on CPU</em> ← TRUE.", "enFact": "In Wireframe_Cube_WebGL.html, subtract(), projectPoint(), and toClipSpace() all run in JS on the CPU.", "ar": "في مشروع المكعب، الإسقاط (x/z, y/z) بيتحسب بـ JavaScript على الـ CPU قبل ما يتبعت للـ GPU!", "code": "Wireframe_Cube (Lines 70–104 on CPU) vs (Lines 128–134 Vertex Shader)"}, {"id": "PQ-09", "part": "TF", "num": "9", "dup": "مكرر حرفياً في سؤال 14", "q": "9. The y-coordinate must be flipped when converting a mouse position, because pixel y grows upward on the screen while WebGL's y grows downward.", "opts": ["True", "False"], "ans": 1, "basmaga": "فخ قاتل! لو شوفت <strong>pixel y grows UPWARD</strong> ← <strong>FALSE فوراً!</strong> | الصح: <strong>pixel y grows DOWNWARD ↓ & WebGL y grows UPWARD ↑</strong> ← TRUE.", "enFact": "The reason is reversed! Screen pixel Y grows DOWNWARD (↓), while WebGL Y grows UPWARD (↑).", "ar": "أول نص صح (بنقلب Y)، لكن السبب معكوس: في الشاشة Y لتحت ↓ وفي WebGL لفوق ↑!", "code": "Interactive_Points (Line 114): y = (canvas.height/2 - (y - rect.top)) / (canvas.height/2)"}, {"id": "PQ-10", "part": "TF", "num": "10", "dup": "مكرر حرفياً في سؤال 15", "q": "10. WebGL shaders are written in JavaScript syntax.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>shaders written in JavaScript</strong> ← <strong>FALSE فوراً!</strong> | لو شوفت <em>GLSL</em> ← TRUE.", "enFact": "WebGL shaders are written in GLSL (OpenGL Shading Language), NOT JavaScript.", "ar": "الـ Shaders لغتها GLSL مش JavaScript (هي بس محطوطة جوه نص String في JS)!", "code": "Wireframe_Cube (Lines 128–146) & Interactive_Points (Lines 22–35)"}, {"id": "PQ-11", "part": "TF", "num": "11", "dup": null, "q": "11. The cube has 8 vertices, but the linePositions array holds 12 positions because every vertex is shared by several edges and is repeated once per edge.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>linePositions holds 12 positions</strong> ← <strong>FALSE فوراً!</strong> | الصح: <strong>24 positions</strong> (أو 48 floats) ← TRUE.", "enFact": "12 edges × 2 endpoints each = 24 projected positions (48 floats), NOT 12 positions!", "ar": "المكعب فيه 12 حافة وكل حافة ليها نقطتين = 24 موضع في linePositions (مش 12)!", "code": "Wireframe_Cube (Lines 110–122 & Line 234): 12 edges × 2 = 24 positions"}, {"id": "PQ-12", "part": "TF", "num": "12", "dup": "تكرار حرفي لسؤال 2", "q": "12. If the quadrant-color rule were changed in the code, points that were already on the canvas would instantly change color while the page stays open.", "opts": ["True", "False"], "ans": 1, "basmaga": "نفس بصمجة #2: لو شوفت <strong>changed in the code + instantly</strong> ← <strong>FALSE فوراً!</strong> (لازم Reload).", "enFact": "Modifying the source file never updates an open browser canvas instantly without reloading.", "ar": "تعديل ملف الكود مبيغيّرش النقط المرسومة على صفحة مفتوحة لحظياً؛ لازم Reload.", "code": "Interactive_Points (Lines 31–35 & 57–82)"}, {"id": "PQ-13", "part": "TF", "num": "13", "dup": null, "q": "13. If the canvas were 400×400 instead of 800×800, the click-to-WebGL conversion would still give values between -1 and 1.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>400×400 instead of 800×800 + still between -1 and 1</strong> ← <strong>TRUE فوراً!</strong> (المعادلة دايماً تطبع لـ [-1, 1]).", "enFact": "The formula divides by canvas.width/2 and canvas.height/2 dynamically, so any size maps to [-1, 1].", "ar": "المعادلة بتقسم على width/2 و height/2 بتوع الـ Canvas نفسه، فدايماً الناتج بين -1 و 1 لأي مقاس!", "code": "Interactive_Points (Lines 113–114)"}, {"id": "PQ-14", "part": "TF", "num": "14", "dup": "تكرار حرفي لسؤال 9", "q": "14. The y-coordinate must be flipped when converting a mouse position, because pixel y grows upward on the screen while WebGL's y grows downward.", "opts": ["True", "False"], "ans": 1, "basmaga": "نفس بصمجة #9: عكس الاتجاه! لو شوفت <strong>pixel y grows UPWARD</strong> ← <strong>FALSE فوراً!</strong> (الصح: pixel y ↓, WebGL y ↑).", "enFact": "Reversed directions! Pixel Y grows downward on screen; WebGL Y grows upward.", "ar": "السبب مكتوب بالمقلوب: الشاشة Y لتحت ↓ و WebGL Y لفوق ↑ ← إذن FALSE!", "code": "Interactive_Points (Line 114)"}, {"id": "PQ-15", "part": "TF", "num": "15", "dup": "تكرار حرفي لسؤال 10", "q": "15. WebGL shaders are written in JavaScript syntax.", "opts": ["True", "False"], "ans": 1, "basmaga": "نفس بصمجة #10: لو شوفت <strong>shaders written in JavaScript</strong> ← <strong>FALSE فوراً!</strong> (الصح: GLSL).", "enFact": "Shaders use GLSL syntax, never JavaScript syntax.", "ar": "الـ Shaders مكتوبة بـ GLSL مش JavaScript!", "code": "Wireframe_Cube (Lines 128–146) & Interactive_Points (Lines 22–35)"}, {"id": "PQ-M1", "part": "MCQ", "num": "Q1", "dup": null, "q": "Q1. How does gl.LINES interpret the list of 24 projected positions?", "opts": ["A) As one continuous line through all 24 points", "B) As 12 independent segments", "C) As 24 separate points", "D) As 8 triangles"], "ans": 1, "basmaga": "أول ما تشوف <strong>gl.LINES + 24</strong> ← اقسم على 2 واختار <strong>12 independent segments (B)</strong>! (A=LINE_STRIP, C=POINTS, D=TRIANGLES).", "enFact": "gl.LINES pairs every 2 consecutive vertices into separate segments: 24 ÷ 2 = 12 independent segments.", "ar": "وضع gl.LINES بياخد كل نقطتين مع بعض كخط مستقل: 24 ÷ 2 = 12 قطعة مستقلة (حواف المكعب).", "code": "Wireframe_Cube (Line 234): gl.drawArrays(gl.LINES, 0, linePositions.length / 2);"}, {"id": "PQ-M2", "part": "MCQ", "num": "Q2", "dup": null, "q": "Q2. In gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0), what does the 2 mean?", "opts": ["A) Two vertices are drawn", "B) Each vertex has 2 components", "C) Two lines are drawn", "D) The stride is 2 bytes"], "ans": 1, "basmaga": "أول ما تشوف <strong>vertexAttribPointer(..., 2, ...)</strong> ← اختار كلمة <strong>2 components (B)</strong>! (مش vertices ولا lines ولا stride!).", "enFact": "The 2nd argument (size = 2) specifies 2 float components (x, y) per vertex, matching attribute vec2 aPosition.", "ar": "المعامل التاني (2) معناه كل Vertex فيه مكوّنين اتنين (x و y). (الـ stride هو المعامل الخامس = 0).", "code": "Wireframe_Cube (Line 226 & Line 129)"}, {"id": "PQ-M3", "part": "MCQ", "num": "Q3", "dup": null, "q": "Q3. A click at canvas pixel (700, 100) is converted to which WebGL coordinates (canvas width = 800 and height = 800)?", "opts": ["A) (0.5, 0.5)", "B) (-0.5, 0.5)", "C) (0.75, 0.75)", "D) (0.75, -0.75)"], "ans": 2, "basmaga": "بصمجة سريعة: النصف = 400 ← <code>x=(700-400)/400 = +0.75</code>، و <strong>اقلب Y:</strong> <code>y=(400-100)/400 = +0.75</code> ← اختار <strong>(0.75, 0.75) (C)</strong>! (D فخ نسيان قلب Y!).", "enFact": "Half = 400. x = (700-400)/400 = +0.75; y = (400-100)/400 = +0.75 → top-right quadrant (+, +).", "ar": "700 أكبر من 400 (يمين = +0.75)، و 100 أصغر من 400 (فوق = +0.75 بعد قلب Y) ← الناتج (0.75, 0.75)!", "code": "Interactive_Points (Lines 113–114)"}], "practice30": [{"id": "P30-01", "type": "TF", "topic": "Clip Space", "q": "1. A point whose computed position is (1.5, 0.0) would be clipped and NOT appear on the WebGL canvas.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>رقم بره [-1, 1] (زي 1.5) + NOT appear / clipped</strong> ← <strong>TRUE!</strong> | لو قال <em>would still appear</em> ← FALSE.", "enFact": "Clip Space is [-1, 1]; since 1.5 > 1, the point is clipped and invisible.", "ar": "1.5 أكبر من 1 (بره [-1, 1]) ففعلاً هتتقص ومش هتظهر ← الجملة TRUE!"}, {"id": "P30-02", "type": "TF", "topic": "Clip Space", "q": "2. A point at WebGL coordinates (0.0, 0.0) appears at the top-left corner of the canvas.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>WebGL (0, 0) = top-left</strong> ← <strong>FALSE فوراً!</strong> | الصح: WebGL (0, 0) = <strong>center</strong>، و Screen (0, 0) = top-left.", "enFact": "In WebGL, (0, 0) is the exact CENTER of the canvas; top-left is (-1, +1).", "ar": "في WebGL الصفر (0,0) في المنتصف مش فوق شمال!"}, {"id": "P30-03", "type": "TF", "topic": "Shaders Count", "q": "3. WebGL uses exactly two types of shaders: a vertex shader and a fragment shader.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>two types (vertex & fragment)</strong> ← <strong>TRUE!</strong> | لو شوفت <em>three types</em> أو <em>one type</em> ← FALSE.", "enFact": "Every WebGL program links exactly 2 shaders: gl.VERTEX_SHADER and gl.FRAGMENT_SHADER.", "ar": "مظبوط 100%: WebGL فيه نوعين بس (Vertex و Fragment) ← TRUE!"}, {"id": "P30-04", "type": "TF", "topic": "Shader Language", "q": "4. WebGL shaders are written in GLSL syntax, stored inside JavaScript template strings before being compiled by the GPU.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>written in GLSL</strong> ← <strong>TRUE!</strong> | لو شوفت <em>written in JavaScript syntax</em> ← FALSE.", "enFact": "Shaders use GLSL syntax; JS only stores the text string to send via gl.shaderSource().", "ar": "فعلاً الشيدر مكتوب بـ GLSL ومحفوظ في نص JS عشان يتبعت للـ GPU ← TRUE!"}, {"id": "P30-05", "type": "TF", "topic": "Y-Flip Rule", "q": "5. The y-coordinate must be flipped when converting a mouse click, because screen pixel y grows downward while WebGL's y grows upward.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>flip Y + pixel y DOWNWARD + WebGL y UPWARD</strong> ← <strong>TRUE!</strong> | لو عكسهم (pixel upward) ← FALSE.", "enFact": "Screen Y goes down (↓) and WebGL Y goes up (↑), so flipping Y is required.", "ar": "هنا السبب مكتوب صح (الشاشة ↓ و WebGL ↑) ← إذن TRUE!"}, {"id": "P30-06", "type": "TF", "topic": "X-Axis Rule", "q": "6. The x-coordinate does NOT need to be flipped when converting mouse coordinates, because both screen pixel x and WebGL x increase to the right.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>X does NOT need to be flipped (both right)</strong> ← <strong>TRUE!</strong> | لو قال <em>X must be flipped</em> ← FALSE.", "enFact": "Both screen X and WebGL X grow rightward, so only shifting and scaling are needed—no flip.", "ar": "صح — X بيزيد يمين في الاتنين فمش بيتقلب ← TRUE!"}, {"id": "P30-07", "type": "TF", "topic": "Vertex vs Fragment", "q": "7. In Interactive_Points_WebGL.html, the vertex shader sets gl_PointSize to control how large each drawn point appears.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>vertex shader + gl_PointSize</strong> ← <strong>TRUE!</strong> | لو قال <em>fragment shader sets gl_PointSize</em> ← FALSE.", "enFact": "Line 26 in vertexShaderSource sets gl_PointSize = 20.0;.", "ar": "فعلاً gl_PointSize في الـ Vertex Shader ← TRUE!"}, {"id": "P30-08", "type": "TF", "topic": "Fragment Runs", "q": "8. A point drawn with gl_PointSize = 20.0 causes the fragment shader to execute only once for the single center pixel.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>size 10/20 + fragment shader runs ONLY ONCE</strong> ← <strong>FALSE فوراً!</strong> | لو قال <em>runs for many pixels</em> ← TRUE.", "enFact": "gl_PointSize = 20.0 generates up to a 20×20 = 400 pixel square, running the fragment shader for many pixels.", "ar": "غلط! حجم 20 يعني مربع 20×20 (حتى 400 بيكسل)، مش بيكسل واحد!"}, {"id": "P30-09", "type": "TF", "topic": "Camera Distance", "q": "9. If the camera in Wireframe_Cube_WebGL.html moved farther away from z = 10 to z = 20, the cube would appear smaller.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>z = 10 to z = 20 (بعدت) + smaller</strong> ← <strong>TRUE!</strong> | لو قال <em>larger</em> أو <em>same size</em> ← FALSE.", "enFact": "Larger distance means larger |z| in x/z and y/z, shrinking the projected cube.", "ar": "الكاميرا بعدت لـ 20 ← المقام كبر ← المكعب يصغر ← TRUE!"}, {"id": "P30-10", "type": "TF", "topic": "Camera Distance", "q": "10. If the camera moved from z = 10 to z = 5, the cube would appear smaller because 5 is half of 10.", "opts": ["True", "False"], "ans": 1, "basmaga": "فخ شهير! لو شوفت <strong>z = 10 to z = 5 + smaller</strong> ← <strong>FALSE فوراً!</strong> | z تقل (تقرب) = المكعب <strong>larger</strong>!", "enFact": "Moving from z = 10 to z = 5 moves the camera CLOSER, making the cube LARGER, not smaller.", "ar": "عكس الحقيقة! لما z تقل من 10 لـ 5، الكاميرا بتقرّب فالمكعب بيكبر مش بيصغر!"}, {"id": "P30-11", "type": "TF", "topic": "CPU vs GPU", "q": "11. In Wireframe_Cube_WebGL.html, the perspective projection functions subtract() and projectPoint() execute in JavaScript on the CPU.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>perspective projection + JavaScript on CPU</strong> ← <strong>TRUE!</strong> | لو قال <em>shaders on GPU</em> ← FALSE.", "enFact": "All 3D-to-2D projection math in Wireframe_Cube_WebGL.html happens in JS before gl.bufferData().", "ar": "صح 100%: دوال subtract و projectPoint شغالة بـ JS على الـ CPU ← TRUE!"}, {"id": "P30-12", "type": "TF", "topic": "linePositions Count", "q": "12. In Wireframe_Cube_WebGL.html, the linePositions array stores 24 projected 2D positions (48 numbers total) for the 12 cube edges.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>linePositions = 24 positions (أو 48 floats)</strong> ← <strong>TRUE!</strong> | لو شوفت <em>12 positions</em> ← FALSE.", "enFact": "12 edges × 2 endpoints = 24 projected positions × 2 floats (x,y) = 48 floats.", "ar": "12 حافة × نقطتين = 24 موضع (= 48 رقم) ← TRUE!"}, {"id": "P30-13", "type": "TF", "topic": "drawArrays Count", "q": "13. In Wireframe_Cube_WebGL.html, passing linePositions.length directly (without dividing by 2) to gl.drawArrays would still give the correct count of 24 vertices.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>linePositions.length WITHOUT / 2 = 24</strong> ← <strong>FALSE فوراً!</strong> | لازم <code>linePositions.length / 2</code> (48/2 = 24).", "enFact": "linePositions.length is 48 floats; dividing by 2 gives the actual 24 2D vertices.", "ar": "linePositions.length = 48 رقم مش 24؛ لازم نقسم على 2 عشان نجيب عدد الرؤوس (24)!"}, {"id": "P30-14", "type": "TF", "topic": "Background vs Edges", "q": "14. In Wireframe_Cube_WebGL.html, gl.clearColor sets the canvas background to sky blue, while the fragment shader colors the cube edges black.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>Cube: clearColor = sky blue + fragment = black lines</strong> ← <strong>TRUE!</strong> | لو عكسهم أو قال خلفية سوداء ← FALSE.", "enFact": "clearColor(135/255, 206/255, 235/255, 1.0) = Sky Blue; gl_FragColor = vec4(0,0,0,1) = Black.", "ar": "في مشروع المكعب: الخلفية سماوي بـ clearColor والخطوط سوداء بـ Fragment Shader ← TRUE!"}, {"id": "P30-15", "type": "TF", "topic": "Code Edit Reload", "q": "15. If you change gl_FragColor from red to green in Interactive_Points_WebGL.html and save the file, you must reload the browser page to see the change.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>must reload the page</strong> ← <strong>TRUE!</strong> | لو شوفت <em>instantly while page stays open</em> ← FALSE.", "enFact": "Browsers execute the loaded copy of the page; saving edits requires reloading to recompile shaders.", "ar": "فعلاً لازم تعمل Reload عشان المتصفح يقرأ التعديل الجديد ← TRUE!"}, {"id": "P30-16", "type": "TF", "topic": "g_points Storage", "q": "16. In Interactive_Points_WebGL.html, declaring var g_points = []; inside click(ev) would still keep all previously clicked points on the canvas.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>g_points INSIDE click() + still keep old points</strong> ← <strong>FALSE فوراً!</strong> | لازم تكون <strong>OUTSIDE click()</strong>!", "enFact": "Declaring g_points inside click() resets it to [] on every click, losing all earlier points.", "ar": "لو اتعرّفت جوه click() هتتصفّر [] مع كل ضغطة وتتمسح كل النقط القديمة!"}, {"id": "P30-17", "type": "TF", "topic": "Buffer vs Attrib4f", "q": "17. Interactive_Points_WebGL.html uses gl.createBuffer() and gl.vertexAttribPointer() to draw clicked points.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>Interactive_Points + createBuffer / vertexAttribPointer</strong> ← <strong>FALSE فوراً!</strong> | مشروع النقط بيستخدم <strong>gl.vertexAttrib4f</strong> بدون Buffer!", "enFact": "Only Wireframe_Cube uses a GPU buffer; Interactive_Points sends each point with gl.vertexAttrib4f().", "ar": "الـ GPU Buffer موجود في مشروع المكعب بس؛ مشروع النقط بيبعت بـ vertexAttrib4f!"}, {"id": "P30-18", "type": "TF", "topic": "Canvas Resize", "q": "18. If the canvas were 1000×500 instead of 600×800, the mouse conversion formula in Interactive_Points_WebGL.html would still output values inside [-1, 1].", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>أي مقاس Canvas + still between/inside [-1, 1]</strong> ← <strong>TRUE فوراً!</strong>", "enFact": "Dividing by canvas.width/2 and canvas.height/2 normalizes any width and height into [-1, 1].", "ar": "مهما تغيّر مقاس الـ Canvas، القسمة على نص العرض ونص الارتفاع بتخلي الناتج دايماً في [-1, 1] ← TRUE!"}, {"id": "P30-19", "type": "TF", "topic": "Redraw Loop Step", "q": "19. In Interactive_Points_WebGL.html, the loop uses i += 2 because every stored point takes two consecutive slots (x and y) in g_points.", "opts": ["True", "False"], "ans": 0, "basmaga": "لو شوفت <strong>i += 2 + two slots (x and y)</strong> ← <strong>TRUE!</strong> | لو قال <em>i += 1</em> ← FALSE.", "enFact": "g_points.push(x); g_points.push(y); stores pairs [x0, y0, x1, y1...], so i jumps by 2.", "ar": "كل نقطة واخدة خانتين (x و y)، فالحلقة لازم تقفز بخطوتين i += 2 ← TRUE!"}, {"id": "P30-20", "type": "TF", "topic": "RGB Range", "q": "20. In WebGL, gl.clearColor() expects color channel values between 0 and 255 without dividing by 255.", "opts": ["True", "False"], "ans": 1, "basmaga": "لو شوفت <strong>clearColor between 0 and 255 (without /255)</strong> ← <strong>FALSE فوراً!</strong> | WebGL دايماً <strong>[0.0, 1.0]</strong>!", "enFact": "WebGL color channels are normalized floats in [0.0, 1.0], which is why the cube divides by 255.", "ar": "WebGL بيقبل ألوان بين 0.0 و 1.0 بس، عشان كده قسّمنا (135, 206, 235) على 255!"}, {"id": "P30-21", "type": "MCQ", "topic": "Mouse Math", "q": "Q1. A click at canvas pixel (200, 600) is converted to which WebGL coordinates (canvas width = 800 and height = 800)?", "opts": ["A) (-0.5, 0.5)", "B) (-0.5, -0.5)", "C) (0.5, -0.5)", "D) (-0.75, -0.75)"], "ans": 1, "basmaga": "بصمجة سريعة: النصف = 400 ← 200 أصغر من 400 (شمال = سالب -0.5) و 600 أكبر من 400 (تحت = سالب -0.5 بعد قلب Y) ← <strong>(-0.5, -0.5) (B)</strong>!", "enFact": "x = (200 - 400)/400 = -0.5; y = (400 - 600)/400 = -0.5.", "ar": "شمال وتحت = الربع التالت (-, -) ← الإجابة B! (A فخ نسيان قلب Y)."}, {"id": "P30-22", "type": "MCQ", "topic": "Mouse Math", "q": "Q2. A click at canvas pixel (600, 200) on an 800×800 canvas converts to which WebGL coordinates?", "opts": ["A) (0.5, -0.5)", "B) (-0.5, 0.5)", "C) (0.5, 0.5)", "D) (0.75, 0.25)"], "ans": 2, "basmaga": "بصمجة سريعة: النصف = 400 ← 600 (يمين = +0.5) و 200 (فوق = +0.5 بعد قلب Y) ← <strong>(0.5, 0.5) (C)</strong>!", "enFact": "x = (600 - 400)/400 = +0.5; y = (400 - 200)/400 = +0.5.", "ar": "يمين وفوق = الربع الأول (+, +) ← الإجابة C!"}, {"id": "P30-23", "type": "MCQ", "topic": "Mouse Math (600×800)", "q": "Q3. Using Interactive_Points_WebGL.html's actual canvas (width = 600, height = 800), a click at pixel (150, 200) converts to:", "opts": ["A) (-0.5, 0.5)", "B) (-0.5, -0.5)", "C) (0.5, 0.5)", "D) (-0.25, 0.25)"], "ans": 0, "basmaga": "انتبه للمقاس المستطيل: نص العرض = 300 ← <code>(150-300)/300 = -0.5</code> | نص الارتفاع = 400 ← <code>(400-200)/400 = +0.5</code> ← <strong>(-0.5, 0.5) (A)</strong>!", "enFact": "halfW = 300 → x = -150/300 = -0.5; halfH = 400 → y = +200/400 = +0.5.", "ar": "شمال وفوق = (-, +) وبنص العرض 300 ونص الارتفاع 400 ← الإجابة A!"}, {"id": "P30-24", "type": "MCQ", "topic": "Mouse Math (Corners)", "q": "Q4. On a 400×400 canvas, clicking the bottom-right corner pixel (400, 400) maps to which WebGL coordinates?", "opts": ["A) (1, 1)", "B) (-1, 1)", "C) (1, -1)", "D) (-1, -1)"], "ans": 2, "basmaga": "بصمجة الزوايا الـ 4 في WebGL: فوق شمال <code>(-1,+1)</code> • فوق يمين <code>(+1,+1)</code> • تحت شمال <code>(-1,-1)</code> • <strong>تحت يمين <code>(+1,-1)</code> (C)</strong>!", "enFact": "Bottom-right is maximum X (+1) and minimum WebGL Y (-1).", "ar": "أسفل اليمين في WebGL دايماً (+1, -1) لأي مقاس Canvas ← الإجابة C!"}, {"id": "P30-25", "type": "MCQ", "topic": "vertexAttribPointer", "q": "Q5. In gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0), what does gl.FLOAT mean?", "opts": ["A) 2 vertices are drawn", "B) Each component stored in the buffer is a 32-bit floating-point number", "C) The stride is 0 bytes", "D) Draw lines instead of points"], "ans": 1, "basmaga": "بصمجة معاملات vertexAttribPointer بالترتيب: (1) location • (2) <strong>2 = components</strong> • (3) <strong>gl.FLOAT = data type (B)</strong> • (5) 0 = stride!", "enFact": "The 3rd parameter defines the data type of each component in the buffer (matching Float32Array).", "ar": "المعامل التالت gl.FLOAT يحدد نوع كل رقم في الـ Buffer ← الإجابة B!"}, {"id": "P30-26", "type": "MCQ", "topic": "gl.LINES vs Modes", "q": "Q6. If gl.LINES in Wireframe_Cube_WebGL.html is changed to gl.POINTS with 24 vertices, what does WebGL draw?", "opts": ["A) 12 independent segments", "B) 24 separate points (overlapping at the 8 cube corners) with no lines", "C) 8 filled triangles", "D) One continuous zigzag line"], "ans": 1, "basmaga": "بصمجة أوضاع الرسم: <code>gl.LINES</code> = 12 segments • <strong><code>gl.POINTS</code> = 24 separate points (B)</strong> • <code>gl.LINE_STRIP</code> = continuous line!", "enFact": "gl.POINTS renders each of the 24 vertex positions as an isolated point without connecting edges.", "ar": "gl.POINTS بيرسم 24 نقطة منفصلة بدون أي خطوط ← الإجابة B!"}, {"id": "P30-27", "type": "MCQ", "topic": "g_points & Loop", "q": "Q7. In Interactive_Points_WebGL.html, after clicking 4 times on the canvas, what is g_points.length and how many times does gl.drawArrays(gl.POINTS, 0, 1) run on the 4th click?", "opts": ["A) length = 4; runs 1 time", "B) length = 8; runs 4 times", "C) length = 8; runs 8 times", "D) length = 16; runs 4 times"], "ans": 1, "basmaga": "بصمجة سريعة: <code>g_points.length = عدد الضغطات × 2</code> (4×2 = 8) • وعدد مرات <code>drawArrays = عدد الضغطات</code> (4 مرات) ← <strong>(B)</strong>!", "enFact": "Each click pushes 2 floats (x, y) → 4 clicks = 8 entries; loop i+=2 runs 4 times.", "ar": "4 ضغطات = 8 أرقام في المصفوفة، والحلقة تلف 4 مرات ترسم الـ 4 نقاط ← الإجابة B!"}, {"id": "P30-28", "type": "MCQ", "topic": "getBoundingClientRect", "q": "Q8. Why does Interactive_Points_WebGL.html call ev.target.getBoundingClientRect() inside click(ev)?", "opts": ["A) To set gl_PointSize to 20.0", "B) To get rect.left and rect.top so clientX/clientY become relative to the canvas's top-left corner", "C) To clear the canvas to black", "D) To create a GPU buffer"], "ans": 1, "basmaga": "أول ما تشوف <strong>getBoundingClientRect()</strong> ← اربطها فوراً بـ <strong>rect.left & rect.top (تحويل clientX/Y لجوه الـ Canvas) (B)</strong>!", "enFact": "clientX/clientY are relative to the browser window; subtracting rect.left and rect.top shifts them to canvas pixels.", "ar": "عشان نطرح rect.left و rect.top ونعرف مكان الضغطة داخل الـ Canvas نفسه ← الإجابة B!"}, {"id": "P30-29", "type": "MCQ", "topic": "Cube Projection Math", "q": "Q9. In Wireframe_Cube_WebGL.html, with camera = [2, 3, 10] and vertex E = [-1, -1, 1], what does subtract(E, camera) return?", "opts": ["A) [3, 4, 9]", "B) [-3, -4, -9]", "C) [-1, -2, -9]", "D) [1, 2, 11]"], "ans": 1, "basmaga": "بصمجة الطرح: دايماً <strong>point − camera</strong> (مش العكس!) ← <code>[-1-2, -1-3, 1-10] = [-3, -4, -9]</code> ← <strong>(B)</strong>!", "enFact": "subtract(point, camera) computes [point[0]-cam[0], point[1]-cam[1], point[2]-cam[2]] = [-3, -4, -9].", "ar": "نطرح الكاميرا من النقطة: (-1-2 = -3، -1-3 = -4، 1-10 = -9) ← الإجابة B!"}, {"id": "P30-30", "type": "MCQ", "topic": "gl.vertexAttrib4f", "q": "Q10. In gl.vertexAttrib4f(a_Position, g_points[i], g_points[i+1], 0.0, 1.0), why are 0.0 and 1.0 passed as the last two arguments?", "opts": ["A) They set the red point color", "B) They provide z = 0.0 and w = 1.0 so a_Position receives a complete vec4 (x, y, z, w)", "C) They set canvas width and height", "D) They flip the x-coordinate"], "ans": 1, "basmaga": "أول ما تشوف <strong>vertexAttrib4f(..., x, y, 0.0, 1.0)</strong> ← <code>4f</code> يعني 4 أرقام <strong>vec4 (x, y, z=0, w=1) (B)</strong>!", "enFact": "a_Position is declared as attribute vec4, so 4 floats (x, y, z=0.0, w=1.0) are passed.", "ar": "لأن a_Position نوعه vec4، فبنبعت x, y بتوع الماوس ومعاهم z=0.0 و w=1.0 ← الإجابة B!"}], "memoRows": [["X Coordinate", "لا نقلب X أبداً (يزيد ناحية اليمين → في الشاشة وفي WebGL)"], ["Y Coordinate", "نقلب Y عند تحويل الماوس إلى WebGL"], ["Screen Y", "يزيد لأسفل ↓ (يبدأ من 0 في الأعلى)"], ["WebGL Y", "يزيد لأعلى ↑ (من -1 في الأسفل إلى +1 في الأعلى)"], ["WebGL Shaders", "نوعان فقط (2): Vertex Shader و Fragment Shader"], ["Vertex Shader", "يعالج مواقع الرؤوس (gl_Position) ويحدد حجم النقطة (gl_PointSize) في مثال النقاط"], ["Fragment Shader", "يحدد لون كل Fragment/Pixel في gl_FragColor — ولا يستطيع تغيير حجم النقطة"], ["Shader Language", "GLSL (OpenGL Shading Language) — وليست JavaScript!"], ["Perspective Projection", "x/z و y/z بعد طرح موقع الكاميرا subtract(point, camera) — تُحسب في JS على CPU في مشروع المكعب"], ["Camera", "الاقتراب (مثلاً z = 10 → z = 5) يجعل المكعب يبدو أكبر لأن المقام |z| يصغر"], ["gl.LINES", "كل نقطتين متتاليتين تصنعان Segment مستقلاً (24 موضعاً = 12 قطعة مستقيمة مستقلة)"], ["vertexAttribPointer", "الرقم 2 في vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0) يعني مكوّنين (x, y) لكل Vertex"], ["gl.POINTS", "يرسم نقاطاً منفصلة (نقطة واحدة في كل استدعاء drawArrays(gl.POINTS, 0, 1) داخل الحلقة)"], ["gl_PointSize", "يحدد حجم النقطة بالبيكسلات داخل Vertex Shader؛ الحجم 10 أو 20 يجعل Fragment Shader يعمل لبيكسلات كثيرة"], ["push()", "يضيف عنصراً جديداً إلى نهاية المصفوفة (Array) مثل g_points.push(x) و linePositions.push(...)"], ["gl.clear()", "يمسح محتوى الـ Canvas المحدد (COLOR_BUFFER_BIT) بلون gl.clearColor"], ["Clip Space [-1, 1]", "الحدود المرئية في WebGL؛ أي نقطة تقع خارج [-1, 1] لا تظهر على الـ Canvas"], ["8 → 12 → 24 → 48", "المكعب له 8 Vertices (A–H) و 12 Edges → linePositions فيها 24 موضعاً (= 48 رقم float)"], ["Canvas Size Independence", "معادلة الماوس تقسم على width/2 و height/2، لذلك أي مقاس (400×400 أو 600×800 أو 800×800) يعطي قيماً بين -1 و 1"], ["getBoundingClientRect()", "يجلب rect.left و rect.top لتحويل clientX/clientY من نافذة المتصفح إلى داخل الـ Canvas"], ["for (i = 0; i < len; i += 2)", "في Interactive Points نقفز بخطوتين (i += 2) لأن كل نقطة محفوظة كرقمين متتاليين (x, y) داخل g_points"], ["gl.vertexAttrib4f()", "يرسل 4 أرقام float (x, y, 0.0, 1.0) مباشرة إلى a_Position بدون الحاجة لـ GPU Buffer"], ["Code Edit vs Open Page", "تعديل الكود في الملف لا يغيّر ألوان النقاط المرسومة instantly على صفحة مفتوحة — يجب Reload!"], ["gl.clearColor()", "يقبل ألوان RGBA في المدى [0.0, 1.0] (المكعب: سماوي 135/255, 206/255, 235/255, 1.0 | النقاط: أسود 0,0,0,1)"]], "flashcards": [["كم نوع من الـ Shaders في WebGL؟ وما هي لغتهم؟", "نوعان فقط (2): Vertex Shader و Fragment Shader — ولغتهم GLSL (وليست JavaScript!)."], ["لماذا نقلب Y ولا نقلب X عند تحويل الماوس؟", "لأن Screen Y يزيد لأسفل ↓ بينما WebGL Y يزيد لأعلى ↑. أما X فيزيد لليمين → في النظامين فلا يُقلب!"], ["هل الـ Fragment Shader يقدر يغيّر حجم النقطة؟", "لأ (FALSE)! حجم النقطة (gl_PointSize) في الـ Vertex Shader فقط. الـ Fragment Shader للّون (gl_FragColor) فقط!"], ["في مشروع المكعب: كام Vertex؟ كام Edge؟ كام Position في linePositions؟", "8 Vertices (A–H) ← 12 Edges ← 24 Positions (= 48 رقم float، كل رأس يتكرر 3 مرات)."], ["ماذا يعني الرقم 2 في gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)؟", "Each vertex has 2 components (كل Vertex يتكون من مكوّنين: x و y)."], ["كيف يفسر gl.LINES الـ 24 موضعاً؟", "كـ 12 قطعة مستقيمة مستقلة (12 independent segments) — كل نقطتين متتاليتين تصنعان خطاً."], ["أين تُحسب معادلة الإسقاط (x/z, y/z) في Wireframe_Cube_WebGL.html؟", "في JavaScript على الـ CPU (دوال subtract و projectPoint و toClipSpace) — وليس في Shaders على الـ GPU!"], ["لو الكاميرا قربت من z = 10 إلى z = 5، ماذا يحدث للمكعب؟", "المكعب يظهر أكبر (larger) لأن المقام |z| يصغر في القسمة x/z و y/z!"], ["نقطة في بيكسل (700, 100) على Canvas 800×800 ← ما إحداثياتها في WebGL؟", "(0.75, 0.75) — لأن x=(700-400)/400 = 0.75 و y=(400-100)/400 = 0.75!"], ["ماذا يحدث لنقطة موقعها خارج [-1, 1] في WebGL؟", "لا تظهر على الـ Canvas (يتم قصّها خارج Clip Space)."], ["لو gl_PointSize = 10، كم بيكسل يعالجه الـ Fragment Shader؟", "بيكسلات كثيرة (مربع 10×10 حتى 100 بيكسل)، وليس بيكسل واحداً!"], ["لو عدّلت كود اللون في الملف والصفحة مفتوحة، هل تتغير النقط المرسومة فوراً؟", "لأ (FALSE) — لا تتغير instantly؛ لازم تحفظ وتعمل Reload للصفحة!"]], "comparison": [["الهدف من المشروع", "رسم هيكل سلكي لمكعب 3D باستخدام الإسقاط المنظوري", "رسم نقاط حمراء تفاعلية في أي مكان يضغط عليه المستخدم بالماوس"], ["ماذا يرسم المشروع؟", "12 حافة سوداء (مكعب) فوق خلفية زرقاء سماوية (600×600)", "نقاط حمراء كبيرة بحجم 20×20 بيكسل فوق خلفية سوداء (600×800)"], ["طريقة إدخال البيانات", "بيانات ثابتة في الكود (vertices A–H و edges) ← مصفوفة linePositions ← رفعها لـ GPU Buffer بـ Float32Array", "ضغطات الماوس (canvas.onmousedown) ← تخزينها في Array اسمها g_points بـ push() ← إرسالها بـ gl.vertexAttrib4f (بدون GPU Buffer!)"], ["نوع الرسم المستخدم", "gl.LINES — يستدعى مرة واحدة: gl.drawArrays(gl.LINES, 0, 24) لرسم 12 خطاً مستقلاً", "gl.POINTS — يستدعى داخل for loop: gl.drawArrays(gl.POINTS, 0, 1) مرة لكل نقطة"], ["دور Vertex Shader", "يستقبل attribute vec2 aPosition ويضع gl_Position = vec4(aPosition, 0.0, 1.0) (لا يوجد gl_PointSize)", "يستقبل attribute vec4 a_Position ويضع gl_Position = a_Position وأيضاً gl_PointSize = 20.0"], ["دور Fragment Shader", "يلوّن الخطوط بالأسود: gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0) مع precision mediump float", "يلوّن كل بيكسلات النقطة بالأحمر: gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0)"], ["التعامل مع الإحداثيات", "3D ← subtract(point, camera) ← projectPoint (x/z, y/z) ← toClipSpace (Aspect Ratio) على الـ CPU", "Screen Pixels (clientX, clientY) − rect.left/top ← تحويل إلى [-1, 1] مع قلب محور Y فقط (Y Flip)"], ["أهم أوامر WebGL المستخدمة", "viewport • clearColor • createBuffer • bindBuffer • bufferData • enableVertexAttribArray • vertexAttribPointer(..., 2, ...) • clear • drawArrays(gl.LINES, 0, 24)", "clearColor • clear • getAttribLocation • vertexAttrib4f • drawArrays(gl.POINTS, 0, 1) (مع onmousedown و getBoundingClientRect)"]], "whatIf": [{"id": "wi-1", "project": "Wireframe_Cube_WebGL.html", "title": "1. ماذا يحدث لو تغيّر موقع الكاميرا (من z = 10 إلى z = 5 أو z = 20)؟", "code": "const camera = [2, 3, 10];\n// التغيير: const camera = [2, 3, 5];  (أو z = 20)", "options": ["عند z = 5 المكعب يصغر، وعند z = 20 يكبر", "عند z = 5 (الاقتراب) المكعب يظهر أكبر لأن المقام |z| يصغر؛ وعند z = 20 (الابتعاد) يظهر أصغر!", "لا يتأثر حجم المكعب لأن الكاميرا لا تدخل في معادلة projectPoint"], "ans": 1, "exp": "<strong>التفسير:</strong> في <code>projectPoint()</code> بنقسم <code>x / z</code> و <code>y / z</code> بعد طرح الكاميرا. لما الكاميرا تقرب لـ <code>z = 5</code> المقام بيصغر فالناتج بيكبر ويظهر المكعب أكبر (★ سؤال #6 في الكويز السابق!). ولما تبعد لـ <code>z = 20</code> المقام بيكبر فالمكعب يظهر أصغر."}, {"id": "wi-2", "project": "Interactive_Points_WebGL.html", "title": "2. ماذا يحدث لو تغيّرت قيمة gl_PointSize (من 20.0 إلى 5.0 أو 10.0)؟", "code": "gl_PointSize = 20.0;\n// التغيير: gl_PointSize = 5.0;  (أو 10.0)", "options": ["النقطة تصغر إلى مربع 5×5 بيكسل (25 بيكسل بدل 400)، ويشتغل الـ Fragment Shader عدد مرات أقل!", "لون النقطة يتغير من الأحمر إلى الأزرق", "لا يتغير شيء لأن حجم النقطة يتحكم فيه الـ Fragment Shader"], "ans": 0, "exp": "<strong>التفسير:</strong> <code>gl_PointSize</code> في الـ Vertex Shader هو اللي بيحدد طول وعرض مربع النقطة بالبيكسلات. عند <code>20.0</code> = مربع 20×20 (حتى 400 بيكسل)، وعند <code>5.0</code> = مربع 5×5 (حتى 25 بيكسل فقط)، وبالتالي عدد الـ Fragments اللي بيعالجها الـ Fragment Shader بيقل جداً (★ مرتبط بسؤال #4 و #7!)."}, {"id": "wi-3", "project": "Interactive_Points_WebGL.html", "title": "3. ماذا يحدث لو حذفنا عملية قلب محور Y (Y Flip)؟", "code": "// الكود الأصلي (مع قلب Y):\ny = ( canvas.height / 2 - ( y - rect.top ) ) / ( canvas.height / 2 );\n// بعد حذف قلب Y:\ny = ( ( y - rect.top ) - canvas.height / 2 ) / ( canvas.height / 2 );", "options": ["النقطة تظهر في نفس مكان الماوس عادي", "النقطة تظهر مقلوبة رأسياً (تضغط فوق تظهر تحت، وتضغط تحت تظهر فوق!)", "النقطة تنعكس يمين وشمال"], "ans": 1, "exp": "<strong>التفسير:</strong> لأن Screen Y بيزيد لتحت ↓ و WebGL Y بيزيد لفوق ↑! لو محذفتش القلب وضغطت فوق عند <code>y = 100</code> (على ارتفاع 800)، المعادلة بدون قلب هتطلع <code>-0.75</code> فتظهر النقطة تحت بدل فوق! (★ مرتبط بسؤال #9 و #14 و Q3!)."}, {"id": "wi-4", "project": "Wireframe_Cube_WebGL.html", "title": "4. ماذا يحدث لو غيّرنا الرقم 2 في gl.vertexAttribPointer إلى 3؟", "code": "gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);\n// التغيير: gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);", "options": ["المكعب يترسم بشكل 3D أوضح", "تتلخبط قراءة الإحداثيات ويظهر شكل مشوّه لأن كل نقطة في linePositions رقمين (x, y) فقط وليست 3 أرقام!", "لا يتأثر الرسم لأن aPosition نوعه vec2"], "ans": 1, "exp": "<strong>التفسير:</strong> الرقم التاني يحدد عدد المكوّنات لكل Vertex. لما تكتبه <code>3</code> والبيانات أصلاً رقمين بس لكل نقطة، الـ GPU هيقفز 3 أرقام لكل Vertex (يقرأ <code>[0,1]</code> ويسيب <code>[2]</code> ويقرأ <code>[3,4]</code>!) فتتبوظ إحداثيات الحواف تماماً! (★ مرتبط بسؤال Q2!)."}, {"id": "wi-5", "project": "Wireframe_Cube_WebGL.html", "title": "5. ماذا يحدث لو غيّرنا gl.LINES إلى gl.POINTS في gl.drawArrays؟", "code": "gl.drawArrays(gl.LINES, 0, linePositions.length / 2);\n// التغيير: gl.drawArrays(gl.POINTS, 0, linePositions.length / 2);", "options": ["تُرسَم خطوط المكعب منقطة", "تختفي الخطوط الـ 12 تماماً، وتُرسَم نقط صغيرة منفصلة فقط عند الزوايا الـ 8 (24 نقطة فوق الـ 8 زوايا)!", "يمتلئ المكعب باللون الأسود بالكامل"], "ans": 1, "exp": "<strong>التفسير:</strong> <code>gl.POINTS</code> مبيوصلش بين النقاط؛ هيرسم الـ 24 موضع كنقط منفصلة فوق زوايا المكعب الـ 8 (وبحجم صغير جداً لأن Vertex Shader بتاع المكعب مفيهوش <code>gl_PointSize</code>)! (★ مرتبط بسؤال Q1!)."}, {"id": "wi-6", "project": "Wireframe_Cube_WebGL.html", "title": "6. ماذا يحدث لو غيّرنا قيمة gl.clearColor في مشروع المكعب إلى الأسود (0, 0, 0, 1)؟", "code": "gl.clearColor(135 / 255, 206 / 255, 235 / 255, 1.0); // أزرق سماوي\n// التغيير: gl.clearColor(0.0, 0.0, 0.0, 1.0); // أسود", "options": ["الخطوط السوداء تتحول للأبيض تلقائياً", "تظهر شاشة سوداء بالكامل ولا نرى المكعب، لأن خطوط المكعب سوداء (0,0,0,1) فوق خلفية سوداء!", "يفشل البرنامج في التشغيل ويرمي Error"], "ans": 1, "exp": "<strong>التفسير:</strong> الـ GPU هيرسم المكعب عادي من غير أي Error، لكن لأن <code>clearColor</code> أسود ولون الخطوط في الـ Fragment Shader برضه أسود <code>vec4(0,0,0,1)</code>، مش هنشوف فرق بين الخط والخلفية!"}, {"id": "wi-7", "project": "Interactive_Points_WebGL.html", "title": "7. ماذا يحدث لو حذفنا أوامر g_points.push(x) و g_points.push(y)؟", "code": "// حذفنا السطرين دول:\n// g_points.push(x);\n// g_points.push(y);\nvar len = g_points.length; // = 0 دائماً!", "options": ["تترسم النقاط عادي لكن بلون مختلف", "تظل مصفوفة g_points فاضية (length = 0)، فالـ for loop مش هتشتغل ولا مرة ومش هتترسم ولا نقطة!", "تترسم النقطة في المنتصف (0, 0) دائماً"], "ans": 1, "exp": "<strong>التفسير:</strong> بدون <code>push()</code>، مصفوفة <code>g_points</code> هتفضل فاضية <code>[]</code> وطولها <code>len = 0</code>، فشرط الحلقة <code>i &lt; len</code> (<code>0 &lt; 0</code>) هيبقى false فوراً، والـ Canvas هيفضل أسود فاضي مهما ضغطت!"}, {"id": "wi-8", "project": "Interactive_Points_WebGL.html", "title": "8. ماذا يحدث لو مسحنا بـ gl.clear() ولم نعد رسم النقاط السابقة (رسمنا النقطة الجديدة فقط بدون حلقة g_points)؟", "code": "gl.clear(gl.COLOR_BUFFER_BIT);\n// رسمنا النقطة الجديدة فقط بدون حلقة for على g_points:\ngl.vertexAttrib4f(a_Position, x, y, 0.0, 1.0);\ngl.drawArrays(gl.POINTS, 0, 1);", "options": ["تظهر كل النقاط القديمة والجديدة معاً بشكل أسرع", "تختفي كل النقاط السابقة عند كل ضغطة جديدة، وتظهر آخر نقطة ضغطت عليها فقط!", "تتوصل النقاط ببعض بخطوط حمراء"], "ans": 1, "exp": "<strong>التفسير:</strong> لأن <code>gl.clear(gl.COLOR_BUFFER_BIT)</code> بتمسح كل اللي كان مرسوم على الـ Canvas وتخليه أسود صافي؛ فلما ترسم النقطة الجديدة بس من غير ما تلف على <code>g_points</code>، كل النقاط القديمة بتتمسح ومبيبقاش ظاهر غير آخر نقطة بس!"}]};
+
+    const STORAGE_KEY = "webgl_basmaga_revision_v2";
+    let userState = {
+      theme: "light",
+      view: "terms",
+      prevTry: {},
+      prevReveal: {},
+      prevReview: {},
+      prevFilter: "ALL",
+      p30Try: {},
+      p30Reveal: {},
+      p30Filter: "ALL",
+      wiAnswers: {},
+      fcIdx: 0,
+      fcFlipped: false,
+      labs: {
+        cubeCamZ: 10,
+        cubeDrawMode: "LINES",
+        ptW: 800, ptH: 800, ptSize: 20, ptFlipY: true, ptClicks: [[700, 100]]
+      }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) {
+        if (saved.theme === "dark" || saved.theme === "light") userState.theme = saved.theme;
+        if (saved.prevTry) userState.prevTry = saved.prevTry;
+        if (saved.prevReview) userState.prevReview = saved.prevReview;
+        if (saved.p30Try) userState.p30Try = saved.p30Try;
+        if (saved.wiAnswers) userState.wiAnswers = saved.wiAnswers;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: userState.theme,
+          prevTry: userState.prevTry,
+          prevReview: userState.prevReview,
+          p30Try: userState.p30Try,
+          wiAnswers: userState.wiAnswers
+        }));
+      } catch (e) {}
+      updateGlobalStats();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function updateGlobalStats() {
+      const total = APP_DATA.prev18.length + APP_DATA.practice30.length;
+      let ans = 0, ok = 0;
+      APP_DATA.prev18.forEach(q => { if (userState.prevTry[q.id] !== undefined) { ans++; if (userState.prevTry[q.id] === q.ans) ok++; } });
+      APP_DATA.practice30.forEach(q => { if (userState.p30Try[q.id] !== undefined) { ans++; if (userState.p30Try[q.id] === q.ans) ok++; } });
+      const pill = document.getElementById("global-score-pill");
+      if (pill) pill.textContent = `QUIZ PROGRESS: ${ans} / ${total} ANSWERED  •  SCORE: ${ok}`;
+    }
+
+    /* =========================================================================
+       INTERACTIVE LABS (CUBE 3D & PIXEL↔WEBGL CLICK SIMULATOR)
+       ========================================================================= */
+    const CUBE_VERTS = {
+      A: [-1, -1, -1], B: [1, -1, -1], C: [-1, 1, -1], D: [1, 1, -1],
+      E: [-1, -1,  1], F: [1, -1,  1], G: [-1, 1,  1], H: [1, 1,  1]
+    };
+    const CUBE_EDGES = [
+      ["A","B"],["C","D"],["E","F"],["G","H"],
+      ["A","C"],["B","D"],["E","G"],["F","H"],
+      ["A","E"],["C","G"],["B","F"],["D","H"]
+    ];
+
+    window.setLab = function(key, val, labId) {
+      userState.labs[key] = val;
+      const slot = document.getElementById("lab-slot-" + labId);
+      if (slot) slot.innerHTML = labId === "lab_cube_3d" ? buildCube3DLab() : buildMouseWebGLLab();
+    };
+
+    function buildCube3DLab() {
+      const cx = 2, cy = 3, cz = Number(userState.labs.cubeCamZ);
+      const mode = userState.labs.cubeDrawMode;
+      const proj = {};
+      Object.keys(CUBE_VERTS).forEach(k => {
+        const p = CUBE_VERTS[k];
+        proj[k] = { u: (p[0] - cx) / (p[2] - cz), v: (p[1] - cy) / (p[2] - cz) };
+      });
+      const mapX = u => (490 + u * 115).toFixed(1);
+      const mapY = v => (135 - v * 115).toFixed(1);
+      const iso = (x, y, z) => [ (165 + x*44 + z*22).toFixed(1), (138 - y*44 + z*16).toFixed(1) ];
+
+      return `
+        <div class="lab-card">
+          <div class="lab-header">
+            <span class="lab-title">VISUAL LAB • WIREFRAME CUBE (A–H, 12 EDGES, CAMERA [2, 3, ${cz}])</span>
+            <span class="lab-badge">${mode === "LINES" ? "gl.LINES → 12 SEGMENTS" : "gl.POINTS → 24 DOTS"}</span>
+          </div>
+          <div class="lab-body">
+            <div class="lab-controls">
+              <button class="lab-btn ${cz===10?'active':''}" onclick="setLab('cubeCamZ',10,'lab_cube_3d')">Camera z = 10</button>
+              <button class="lab-btn ${cz===5?'active':''}" onclick="setLab('cubeCamZ',5,'lab_cube_3d')">★ z = 5 (Larger! #6)</button>
+              <button class="lab-btn ${cz===18?'active':''}" onclick="setLab('cubeCamZ',18,'lab_cube_3d')">z = 18 (Smaller)</button>
+              <button class="lab-btn ${mode==='LINES'?'accent':''}" onclick="setLab('cubeDrawMode','LINES','lab_cube_3d')">gl.LINES</button>
+              <button class="lab-btn ${mode==='POINTS'?'accent':''}" onclick="setLab('cubeDrawMode','POINTS','lab_cube_3d')">gl.POINTS</button>
+            </div>
+            <div class="lab-sliders">
+              <div class="lab-slider-box">
+                <label><span>Camera Z Distance</span><span>z = ${cz}</span></label>
+                <input type="range" min="4" max="20" step="1" value="${cz}" oninput="setLab('cubeCamZ', Number(this.value), 'lab_cube_3d')" />
+              </div>
+            </div>
+            <div class="lab-stage">
+              <svg viewBox="0 0 660 272" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="10" width="312" height="252" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+                <text x="168" y="28" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="13" font-weight="700" fill="var(--svg-primary)">3D CUBE: 8 VERTICES (A–H) &amp; 12 EDGES</text>
+                ${CUBE_EDGES.map(([s, e]) => {
+                  const p1 = iso(...CUBE_VERTS[s]), p2 = iso(...CUBE_VERTS[e]);
+                  const isBack = CUBE_VERTS[s][2] === -1 && CUBE_VERTS[e][2] === -1;
+                  return `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${isBack?'var(--svg-stroke)':'var(--svg-primary)'}" stroke-width="${isBack?1.5:2.2}" stroke-dasharray="${isBack?'4 3':'none'}"/>`;
+                }).join("")}
+                ${Object.keys(CUBE_VERTS).map(k => {
+                  const p = iso(...CUBE_VERTS[k]);
+                  const isFront = CUBE_VERTS[k][2] === 1;
+                  return `<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${isFront?'var(--svg-primary)':'var(--svg-secondary)'}" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                          <text x="${p[0]}" y="${Number(p[1])+4}" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="11.5" font-weight="700" fill="${isFront?'var(--svg-on-primary)':'var(--svg-on-secondary)'}">${k}</text>`;
+                }).join("")}
+                <rect x="210" y="202" width="104" height="42" fill="var(--svg-accent)" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                <text x="262" y="220" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--svg-on-accent)">CAMERA [2, 3, ${cz}]</text>
+                <text x="262" y="236" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="10.5" fill="var(--svg-on-accent)">CPU: x/z, y/z</text>
+
+                <rect x="336" y="10" width="312" height="252" fill="var(--svg-secondary-soft)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="492" y="26" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="12.5" font-weight="700" fill="var(--svg-ink)">WEBGL CLIP SPACE [-1, +1]</text>
+                <rect x="375" y="20" width="230" height="230" fill="var(--svg-box)" stroke="var(--svg-primary)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="375" y1="135" x2="605" y2="135" stroke="var(--svg-stroke)" stroke-width="1" opacity="0.35"/>
+                <line x1="490" y1="20" x2="490" y2="250" stroke="var(--svg-stroke)" stroke-width="1" opacity="0.35"/>
+                ${mode === "LINES" ? CUBE_EDGES.map(([s, e]) => `
+                  <line x1="${mapX(proj[s].u)}" y1="${mapY(proj[s].v)}" x2="${mapX(proj[e].u)}" y2="${mapY(proj[e].v)}" stroke="var(--svg-ink)" stroke-width="2.2"/>
+                `).join("") : ""}
+                ${Object.keys(CUBE_VERTS).map(k => {
+                  const px = mapX(proj[k].u), py = mapY(proj[k].v);
+                  return `<circle cx="${px}" cy="${py}" r="${mode==='POINTS'?5.5:3.5}" fill="var(--svg-primary)"/>
+                          <text x="${Number(px)+6}" y="${Number(py)-4}" font-family="Saira Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--svg-primary)">${k}</text>`;
+                }).join("")}
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.handleLabCanvasClick = function(ev) {
+      const svg = ev.currentTarget;
+      const rect = svg.getBoundingClientRect();
+      const vx = ((ev.clientX - rect.left) / rect.width) * 660;
+      const vy = ((ev.clientY - rect.top) / rect.height) * 270;
+      if (vx < 350 || vx > 630 || vy < 34 || vy > 254) return;
+      const px = Math.round(((vx - 350) / 280) * userState.labs.ptW);
+      const py = Math.round(((vy - 34) / 220) * userState.labs.ptH);
+      userState.labs.ptClicks.push([px, py]);
+      if (userState.labs.ptClicks.length > 10) userState.labs.ptClicks.shift();
+      const slot = document.getElementById("lab-slot-lab_mouse_webgl");
+      if (slot) slot.innerHTML = buildMouseWebGLLab();
+    };
+    window.presetClick = function(px, py, w, h) {
+      userState.labs.ptW = w; userState.labs.ptH = h; userState.labs.ptClicks = [[px, py]];
+      const slot = document.getElementById("lab-slot-lab_mouse_webgl");
+      if (slot) slot.innerHTML = buildMouseWebGLLab();
+    };
+    window.clearPtClicks = function() {
+      userState.labs.ptClicks = [];
+      const slot = document.getElementById("lab-slot-lab_mouse_webgl");
+      if (slot) slot.innerHTML = buildMouseWebGLLab();
+    };
+
+    function buildMouseWebGLLab() {
+      const W = userState.labs.ptW, H = userState.labs.ptH;
+      const flipY = !!userState.labs.ptFlipY;
+      const clicks = userState.labs.ptClicks;
+      const conv = ([px, py]) => [(px - W/2)/(W/2), flipY ? ((H/2 - py)/(H/2)) : ((py - H/2)/(H/2))];
+      const gPoints = [];
+      clicks.forEach(c => { const [wx, wy] = conv(c); gPoints.push(wx.toFixed(2), wy.toFixed(2)); });
+      const last = clicks.length ? clicks[clicks.length - 1] : null;
+      const lastW = last ? conv(last) : null;
+
+      return `
+        <div class="lab-card">
+          <div class="lab-header">
+            <span class="lab-title">VISUAL LAB • SCREEN PIXELS (Y↓) vs WEBGL (Y↑)</span>
+            <span class="lab-badge">CANVAS: ${W}×${H} • g_points.length = ${gPoints.length}</span>
+          </div>
+          <div class="lab-body">
+            <div class="lab-controls">
+              <button class="lab-btn ${W===800&&H===800?'active':''}" onclick="presetClick(700, 100, 800, 800)">★ Q3: (700, 100) / 800×800</button>
+              <button class="lab-btn ${W===600&&H===800?'active':''}" onclick="presetClick(150, 200, 600, 800)">600×800</button>
+              <button class="lab-btn ${W===400&&H===400?'active':''}" onclick="presetClick(100, 300, 400, 400)">★ #13: 400×400</button>
+              <button class="lab-btn ${flipY?'accent':''}" onclick="setLab('ptFlipY', ${!flipY}, 'lab_mouse_webgl')">${flipY ? '✓ Y Flip ON' : '✕ Y Flip OFF'}</button>
+              <button class="lab-btn" onclick="clearPtClicks()">Clear</button>
+            </div>
+            <div class="lab-stage">
+              <svg class="interactive-svg-click" viewBox="0 0 660 270" xmlns="http://www.w3.org/2000/svg" onclick="handleLabCanvasClick(event)">
+                <rect x="12" y="10" width="320" height="250" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+                <text x="172" y="28" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="13" font-weight="700" fill="var(--svg-primary)">SCREEN Y↓ vs WEBGL Y↑ (X NEVER FLIPS)</text>
+                <rect x="24" y="42" width="138" height="104" fill="var(--svg-secondary-soft)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+                <text x="93" y="58" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--svg-ink)">SCREEN PIXELS</text>
+                <circle cx="36" cy="70" r="4" fill="var(--svg-primary)"/><text x="44" y="74" font-family="Saira Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--svg-primary)">(0,0) Top-Left</text>
+                <line x1="36" y1="70" x2="112" y2="70" stroke="var(--svg-ink)" stroke-width="2"/><text x="116" y="74" font-family="Saira Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--svg-ink)">X →</text>
+                <line x1="36" y1="70" x2="36" y2="128" stroke="var(--svg-primary)" stroke-width="2.4"/><text x="42" y="132" font-family="Saira Condensed, sans-serif" font-size="11" font-weight="700" fill="var(--svg-primary)">Y ↓ DOWNWARD</text>
+                <rect x="178" y="42" width="142" height="104" fill="var(--svg-accent)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+                <text x="249" y="58" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--svg-on-accent)">WEBGL CLIP SPACE</text>
+                <line x1="192" y1="100" x2="306" y2="100" stroke="var(--svg-on-accent)" stroke-width="1.6"/><text x="296" y="96" font-family="Saira Condensed, sans-serif" font-size="10.5" font-weight="700" fill="var(--svg-on-accent)">X →</text>
+                <line x1="249" y1="138" x2="249" y2="68" stroke="var(--svg-primary)" stroke-width="2.4"/><text x="254" y="76" font-family="Saira Condensed, sans-serif" font-size="11" font-weight="700" fill="var(--svg-primary)">Y ↑ UPWARD</text>
+                <circle cx="249" cy="100" r="3.5" fill="var(--svg-on-accent)"/><text x="254" y="114" font-family="Saira Condensed, sans-serif" font-size="10" fill="var(--svg-on-accent)">(0,0) Center</text>
+                <rect x="24" y="158" width="296" height="90" fill="var(--svg-secondary)" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+                <text x="172" y="180" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--svg-on-secondary)">x = (px − ${W/2}) / ${W/2}   [NO FLIP]</text>
+                <text x="172" y="204" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="12" font-weight="700" fill="var(--svg-primary)">y = ${flipY ? `(${H/2} − py) / ${H/2}   [FLIPPED ✓]` : `(py − ${H/2}) / ${H/2}   [NO FLIP ✕]`}</text>
+                <text x="172" y="232" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--svg-ink)">${last ? `(${last[0]}, ${last[1]}) → (${lastW[0].toFixed(2)}, ${lastW[1].toFixed(2)})` : 'Click canvas →'}</text>
+
+                <rect x="342" y="10" width="306" height="250" fill="var(--svg-secondary-soft)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="495" y="27" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="12.5" font-weight="700" fill="var(--svg-ink)">CLICK ANYWHERE TO TEST</text>
+                <rect x="350" y="34" width="280" height="220" fill="#110908" stroke="var(--svg-primary)" stroke-width="1.6"/>
+                <line x1="350" y1="144" x2="630" y2="144" stroke="rgba(249,244,241,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="490" y1="34" x2="490" y2="254" stroke="rgba(249,244,241,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+                ${clicks.map(c => {
+                  const [wx, wy] = conv(c);
+                  const sx = 490 + wx * 140, sy = 144 - wy * 110;
+                  return `<rect x="${(sx - 5.5).toFixed(1)}" y="${(sy - 5.5).toFixed(1)}" width="11" height="11" fill="#e04838" stroke="#f9f4f1" stroke-width="1"/>`;
+                }).join("")}
+              </svg>
+            </div>
+            <div class="lab-readout"><code>g_points = [${gPoints.join(", ")}]</code> • Length = <strong>${gPoints.length}</strong> (${clicks.length} clicks)</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       SHARED BILINGUAL CODE PART RENDERER (EN FIRST → CRISP AR SUMMARY → BASMAGA)
+       ========================================================================= */
+    function renderConciseCodeParts(parts) {
+      return parts.map(p => `
+        <details class="rev-acc" ${p.open ? "open" : ""} id="${p.id}">
+          <summary class="rev-acc-summary">
+            <span class="font-en">${escapeHtml(p.title)}</span>
+            <span class="acc-chevron">${escapeHtml(p.lines)}</span>
+          </summary>
+          <div class="rev-acc-body">
+            <div class="code-snippet-box" style="margin-top:0;">${escapeHtml(p.code)}</div>
+            <div class="micro-en" style="border:1px solid var(--border-main);margin-bottom:10px;">
+              <div class="micro-en-label">ENGLISH SUMMARY (QUIZ KEYWORDS)</div>
+              <div class="micro-en-body">${p.en}</div>
+            </div>
+            <div class="ar-block" style="margin-bottom:0;">
+              <div class="ar-block-title">الخلاصة بالمصري</div>
+              <div class="ar-block-content">${p.ar}</div>
+            </div>
+            <div class="memo-rule-box">⚡ بصمجة سريعة: ${escapeHtml(p.basmaga)}</div>
+          </div>
+        </details>
+      `).join("");
+    }
+
+    /* =========================================================================
+       TAB 1: WEBGL CORE TERMS ONLY (BILINGUAL EN + AR)
+       ========================================================================= */
+    function renderTermsView() {
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 01 • WEBGL CORE TERMS ONLY (BILINGUAL EN + AR)</div>
+              <h2>WebGL Core Terms – Quick Bilingual Glossary</h2>
+              <div class="banner-ar">المصطلحات التقنية المهمة للكويز بس (بدون أساسيات الكمبيوتر والويب البديهية!) — إنجليزي أولاً وتحتها الخلاصة بالمصري والبصمجة!</div>
+            </div>
+
+            ${APP_DATA.coreTerms.map(grp => `
+              <details class="rev-acc" ${grp.open ? "open" : ""}>
+                <summary class="rev-acc-summary">
+                  <span>${escapeHtml(grp.group)}</span>
+                  <span class="acc-chevron">${escapeHtml(grp.badge)}</span>
+                </summary>
+                <div class="rev-acc-body">
+                  <div class="units-stack">
+                    ${grp.items.map(([enTerm, arTerm, enDef, arSum, basmaga]) => `
+                      <div class="micro-unit">
+                        <div class="micro-unit-bar">
+                          <span class="micro-unit-title">${escapeHtml(enTerm)}</span>
+                          <span class="micro-unit-slide" style="font-family:var(--font-ar);direction:rtl;">${escapeHtml(arTerm)}</span>
+                        </div>
+                        <div class="micro-en">
+                          <div class="micro-en-label">ENGLISH DEFINITION (QUIZ LANGUAGE)</div>
+                          <div class="micro-en-body">${enDef}</div>
+                        </div>
+                        <div class="micro-ar" style="padding:12px 16px;">
+                          <div class="micro-ar-body">${arSum}</div>
+                          <div class="memo-rule-box">⚡ بصمجة: ${escapeHtml(basmaga)}</div>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </details>
+            `).join("")}
+
+            <div style="text-align:center;margin-top:20px;">
+              <button class="dua-btn" onclick="switchView('cube')">التالي: خلاصة كود Wireframe Cube (الخطوة 2) ➔</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCubeView() {
+      return `
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar" aria-label="Wireframe Cube Index">
+            <div class="sidebar-header"><span>WIREFRAME CUBE</span><div class="sidebar-dots"><span></span><span></span></div></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Wireframe_Cube_WebGL.html (6 Concise Parts)</div>
+              <ul class="toc-list">
+                ${APP_DATA.cube.map(p => `<li><a class="toc-link" href="#${p.id}"><span class="toc-code"><span>${escapeHtml(p.lines)}</span></span><span class="toc-title font-en" style="text-align:left;">${escapeHtml(p.title)}</span></a></li>`).join("")}
+                <li><a class="toc-link" href="#lab-slot-lab_cube_3d"><span class="toc-code"><span>VISUAL LAB</span></span><span class="toc-title">محاكي المكعب A–H والكاميرا</span></a></li>
+              </ul>
+            </div>
+          </aside>
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 02 • Wireframe_Cube_WebGL.html • CONCISE SUMMARY</div>
+              <h2>Wireframe Cube – Bilingual Summary</h2>
+              <div class="banner-ar">خلاصة كود المكعب في 6 أجزاء قصيرة ومباشرة (إنجليزي + مصري + بصمجة) بدون كلام زيادة!</div>
+            </div>
+            ${renderConciseCodeParts(APP_DATA.cube)}
+            <div id="lab-slot-lab_cube_3d">${buildCube3DLab()}</div>
+            <div style="text-align:center;margin-top:20px;">
+              <button class="dua-btn" onclick="switchView('points')">التالي: خلاصة كود Interactive Points (الخطوة 3) ➔</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPointsView() {
+      return `
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar" aria-label="Interactive Points Index">
+            <div class="sidebar-header"><span>INTERACTIVE POINTS</span><div class="sidebar-dots"><span></span><span></span></div></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Interactive_Points_WebGL.html (3 Concise Parts)</div>
+              <ul class="toc-list">
+                ${APP_DATA.points.map(p => `<li><a class="toc-link" href="#${p.id}"><span class="toc-code"><span>${escapeHtml(p.lines)}</span></span><span class="toc-title font-en" style="text-align:left;">${escapeHtml(p.title)}</span></a></li>`).join("")}
+                <li><a class="toc-link" href="#lab-slot-lab_mouse_webgl"><span class="toc-code"><span>VISUAL LAB</span></span><span class="toc-title">رسم Y-Flip ومحاكي الضغط</span></a></li>
+              </ul>
+            </div>
+          </aside>
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 03 • Interactive_Points_WebGL.html • CONCISE SUMMARY</div>
+              <h2>Interactive Points – Bilingual Summary</h2>
+              <div class="banner-ar">خلاصة كود النقاط التفاعلية في 3 أجزاء قصيرة: الشيدرز، تحويل الماوس وقلب Y، وتخزين g_points!</div>
+            </div>
+            ${renderConciseCodeParts(APP_DATA.points)}
+            <div id="lab-slot-lab_mouse_webgl">${buildMouseWebGLLab()}</div>
+            <div style="text-align:center;margin-top:20px;">
+              <button class="dua-btn" onclick="switchView('prev18')">التالي: الـ 18 سؤال بتوع الكويز السابق بالبصمجة (الخطوة 4) ★</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TAB 4: THE 18 PREVIOUS QUIZ QUESTIONS — VERBATIM + INSTANT BASMAGA!
+       ========================================================================= */
+    window.tryPrev = function(qid, idx) {
+      userState.prevTry[qid] = idx;
+      userState.prevReveal[qid] = true;
+      saveState();
+      render(false);
+    };
+    window.togglePrevRev = function(qid) { userState.prevReveal[qid] = !userState.prevReveal[qid]; render(false); };
+    window.togglePrevMark = function(qid) { userState.prevReview[qid] = !userState.prevReview[qid]; saveState(); render(false); };
+    window.setPrevFilter = function(val) { userState.prevFilter = val; render(false); };
+    window.revealAllPrev = function(show) { APP_DATA.prev18.forEach(q => { userState.prevReveal[q.id] = show; }); render(false); };
+    window.resetPrev = function() { userState.prevTry = {}; userState.prevReveal = {}; saveState(); render(false); };
+
+    function renderPrevCard(q) {
+      const picked = userState.prevTry[q.id];
+      const revealed = !!userState.prevReveal[q.id];
+      const marked = !!userState.prevReview[q.id];
+      let cls = "q-card";
+      if (picked !== undefined) cls += (picked === q.ans ? " is-correct" : " is-wrong");
+      const gridCls = q.part === "TF" ? "q-options tf-grid" : "q-options";
+
+      return `
+        <div class="${cls}" id="card-${q.id}">
+          <div class="q-meta-bar">
+            <div class="q-badges">
+              <span class="q-badge tarek">PREVIOUS QUIZ • ${escapeHtml(q.num)}</span>
+              <span class="q-badge type">${q.part === "TF" ? "TRUE / FALSE" : "MCQ"}</span>
+              ${q.dup ? `<span class="q-badge">🔁 ${escapeHtml(q.dup)}</span>` : ""}
+              ${marked ? `<span class="q-badge tarek">★ مراجعة</span>` : ""}
+            </div>
+            <button class="btn-editorial" onclick="togglePrevMark('${q.id}')">${marked ? 'إزالة ★' : '🔁 مراجعة تاني'}</button>
+          </div>
+          <div class="q-stem">${escapeHtml(q.q)}</div>
+          <div class="${gridCls}">
+            ${q.opts.map((opt, idx) => {
+              let bcls = "opt-btn", icon = "";
+              if (revealed || picked !== undefined) {
+                if (picked !== undefined && idx === picked && idx === q.ans) { bcls += " selected-correct"; icon = "✓"; }
+                else if (picked !== undefined && idx === picked && idx !== q.ans) { bcls += " selected-wrong"; icon = "✕"; }
+                else if (idx === q.ans) { bcls += " reveal-correct"; icon = "✓"; }
+              }
+              return `<button class="${bcls}" onclick="tryPrev('${q.id}', ${idx})"><span>${escapeHtml(opt)}</span><span class="font-meta">${icon}</span></button>`;
+            }).join("")}
+          </div>
+          <div class="q-actions">
+            <span class="q-status-text">${picked === undefined ? "اختار إجابة أو افتح البصمجة" : (picked === q.ans ? "✓ صح!" : "✕ غلط — بص على البصمجة!")}</span>
+            <button class="btn-editorial primary" onclick="togglePrevRev('${q.id}')">${revealed ? 'إخفاء البصمجة' : '⚡ إظهار الإجابة والبصمجة'}</button>
+          </div>
+          ${revealed ? `
+            <div style="margin-top:10px;">
+              <div class="memo-rule-box">⚡ بصمجة السؤال: ${q.basmaga}</div>
+              <div class="micro-en" style="border:1px solid var(--border-main);margin-top:8px;">
+                <div class="micro-en-label">ENGLISH KEY FACT • ${escapeHtml(q.code)}</div>
+                <div class="micro-en-body"><strong>Answer: ${escapeHtml(q.opts[q.ans])}</strong> — ${escapeHtml(q.enFact)}</div>
+              </div>
+              <div class="ar-example" style="margin-top:6px;"><strong>الخلاصة بالمصري:</strong> ${escapeHtml(q.ar)}</div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderPrev18View() {
+      const f = userState.prevFilter;
+      const revCount = APP_DATA.prev18.filter(q => userState.prevReview[q.id]).length;
+      const list = APP_DATA.prev18.filter(q => f === "ALL" || (f === "TF" && q.part === "TF") || (f === "MCQ" && q.part === "MCQ") || (f === "REVIEW" && userState.prevReview[q.id]));
+      const tf = list.filter(q => q.part === "TF");
+      const mc = list.filter(q => q.part === "MCQ");
+
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 04 • ALL 18 PREVIOUS QUIZ QUESTIONS (VERBATIM + BASMAGA)</div>
+              <h2>The 18 Previous Quiz Questions – Instant Basmaga</h2>
+              <div class="banner-ar">الـ 18 سؤال الأصليين من WebGL_Questions.txt حرفياً (بما فيهم المكررين #2/#12 و #9/#14 و #10/#15) — لكل سؤال بصمجة مباشرة: «لو شوفت كذا ← صح / كذا ← غلط»!</div>
+            </div>
+
+            <div class="filter-panel">
+              <div class="filter-row" style="justify-content:space-between;align-items:center;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="filter-chip ${f==='ALL'?'active':''}" onclick="setPrevFilter('ALL')">ALL (18)</button>
+                  <button class="filter-chip ${f==='TF'?'active':''}" onclick="setPrevFilter('TF')">TRUE / FALSE (15)</button>
+                  <button class="filter-chip ${f==='MCQ'?'active':''}" onclick="setPrevFilter('MCQ')">MCQ (3)</button>
+                  <button class="filter-chip ${f==='REVIEW'?'active':''}" onclick="setPrevFilter('REVIEW')">★ مراجعة (${revCount})</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="btn-editorial primary" onclick="revealAllPrev(true)">إظهار كل البصمجة</button>
+                  <button class="btn-editorial" onclick="revealAllPrev(false)">إخفاء (وضع اختبار)</button>
+                  <button class="btn-editorial" onclick="resetPrev()">إعادة تعيين</button>
+                </div>
+              </div>
+              <div class="q-jump-strip">
+                ${APP_DATA.prev18.map(q => `<a class="q-jump-pill ${userState.prevReview[q.id]?'is-marked':(userState.prevTry[q.id]!==undefined?'is-done':'')}" href="#card-${q.id}">${escapeHtml(q.num)}</a>`).join("")}
+              </div>
+            </div>
+
+            ${tf.length ? `<div class="checkpoint-header" style="margin-top:0;"><h4>Part 1: True / False (1 – 15 Verbatim)</h4><span class="checkpoint-count">${tf.length} Qs</span></div><div class="q-list">${tf.map(renderPrevCard).join("")}</div>` : ""}
+            ${mc.length ? `<div class="checkpoint-header"><h4>Part 2: Choose the Correct Answer (Q1 – Q3 Verbatim)</h4><span class="checkpoint-count">${mc.length} Qs</span></div><div class="q-list">${mc.map(renderPrevCard).join("")}</div>` : ""}
+            ${(!tf.length && !mc.length) ? `<div class="q-card"><p>مفيش أسئلة في قائمة المراجعة حالياً.</p></div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TAB 5: 30 NEW QUIZ QUESTIONS IN PREVIOUS QUIZ STYLE + BASMAGA FOR EVERY Q!
+       ========================================================================= */
+    window.tryP30 = function(qid, idx) {
+      userState.p30Try[qid] = idx;
+      userState.p30Reveal[qid] = true;
+      saveState();
+      render(false);
+    };
+    window.toggleP30Rev = function(qid) { userState.p30Reveal[qid] = !userState.p30Reveal[qid]; render(false); };
+    window.setP30Filter = function(val) { userState.p30Filter = val; render(false); };
+    window.revealAllP30 = function(show) { APP_DATA.practice30.forEach(q => { userState.p30Reveal[q.id] = show; }); render(false); };
+    window.resetP30 = function() { userState.p30Try = {}; userState.p30Reveal = {}; saveState(); render(false); };
+
+    function renderP30Card(q) {
+      const picked = userState.p30Try[q.id];
+      const revealed = !!userState.p30Reveal[q.id];
+      let cls = "q-card";
+      if (picked !== undefined) cls += (picked === q.ans ? " is-correct" : " is-wrong");
+      const gridCls = q.type === "TF" ? "q-options tf-grid" : "q-options";
+
+      return `
+        <div class="${cls}" id="card-${q.id}">
+          <div class="q-meta-bar">
+            <div class="q-badges">
+              <span class="q-badge tarek">${escapeHtml(q.id)} • ${q.type === "TF" ? "TRUE / FALSE" : "MCQ"}</span>
+              <span class="q-badge type">${escapeHtml(q.topic)}</span>
+            </div>
+            <span class="q-status-text">${picked === undefined ? "" : (picked === q.ans ? "✓ صح!" : "✕ غلط")}</span>
+          </div>
+          <div class="q-stem">${escapeHtml(q.q)}</div>
+          <div class="${gridCls}">
+            ${q.opts.map((opt, idx) => {
+              let bcls = "opt-btn", icon = "";
+              if (revealed || picked !== undefined) {
+                if (picked !== undefined && idx === picked && idx === q.ans) { bcls += " selected-correct"; icon = "✓"; }
+                else if (picked !== undefined && idx === picked && idx !== q.ans) { bcls += " selected-wrong"; icon = "✕"; }
+                else if (idx === q.ans) { bcls += " reveal-correct"; icon = "✓"; }
+              }
+              return `<button class="${bcls}" onclick="tryP30('${q.id}', ${idx})"><span>${escapeHtml(opt)}</span><span class="font-meta">${icon}</span></button>`;
+            }).join("")}
+          </div>
+          <div class="q-actions">
+            <span class="q-status-text">${picked === undefined ? "حل السؤال أو افتح البصمجة" : (picked === q.ans ? "✓ برافو!" : "✕ راجع قاعدة البصمجة تحت!")}</span>
+            <button class="btn-editorial primary" onclick="toggleP30Rev('${q.id}')">${revealed ? 'إخفاء البصمجة' : '⚡ إظهار الإجابة والبصمجة'}</button>
+          </div>
+          ${revealed ? `
+            <div style="margin-top:10px;">
+              <div class="memo-rule-box">⚡ بصمجة السؤال (لو شوفت كذا ← صح / كذا ← غلط): ${q.basmaga}</div>
+              <div class="micro-en" style="border:1px solid var(--border-main);margin-top:8px;">
+                <div class="micro-en-label">ENGLISH FACT</div>
+                <div class="micro-en-body"><strong>Answer: ${escapeHtml(q.opts[q.ans])}</strong> — ${escapeHtml(q.enFact)}</div>
+              </div>
+              <div class="ar-example" style="margin-top:6px;"><strong>الخلاصة بالمصري:</strong> ${escapeHtml(q.ar)}</div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderPractice30View() {
+      const f = userState.p30Filter;
+      const done = APP_DATA.practice30.filter(q => userState.p30Try[q.id] !== undefined).length;
+      const ok = APP_DATA.practice30.filter(q => userState.p30Try[q.id] === q.ans).length;
+      const list = APP_DATA.practice30.filter(q => f === "ALL" || q.type === f);
+      const tf = list.filter(q => q.type === "TF");
+      const mc = list.filter(q => q.type === "MCQ");
+
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 05 • 30 QUIZ PRACTICE QUESTIONS (20 TRUE/FALSE + 10 MCQ) WITH BASMAGA</div>
+              <h2>30 Quiz Practice Questions + Basmaga Rules</h2>
+              <div class="banner-ar">30 سؤال جديد بنفس نمط وشكل الكويزات السابقة بالظبط — وكل سؤال معاه <strong>قاعدة بصمجة جاهزة</strong> («لو شوفت الكلمة دي ← TRUE / ولو شوفت التانية ← FALSE»)!</div>
+            </div>
+
+            <div class="filter-panel">
+              <div class="filter-row" style="justify-content:space-between;align-items:center;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="filter-chip ${f==='ALL'?'active':''}" onclick="setP30Filter('ALL')">ALL (30)</button>
+                  <button class="filter-chip ${f==='TF'?'active':''}" onclick="setP30Filter('TF')">TRUE / FALSE (20)</button>
+                  <button class="filter-chip ${f==='MCQ'?'active':''}" onclick="setP30Filter('MCQ')">MCQ (10)</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                  <span class="score-badge">SCORE: ${ok} / 30 (${done} answered)</span>
+                  <button class="btn-editorial primary" onclick="revealAllP30(true)">إظهار كل البصمجة</button>
+                  <button class="btn-editorial" onclick="revealAllP30(false)">إخفاء</button>
+                  <button class="btn-editorial" onclick="resetP30()">إعادة</button>
+                </div>
+              </div>
+            </div>
+
+            ${tf.length ? `<div class="checkpoint-header" style="margin-top:0;"><h4>Part 1: 20 True / False Questions (Same Quiz Style + Basmaga)</h4><span class="checkpoint-count">${tf.length} Qs</span></div><div class="q-list">${tf.map(renderP30Card).join("")}</div>` : ""}
+            ${mc.length ? `<div class="checkpoint-header"><h4>Part 2: 10 Multiple Choice Questions (Same Quiz Style + Basmaga)</h4><span class="checkpoint-count">${mc.length} Qs</span></div><div class="q-list">${mc.map(renderP30Card).join("")}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TAB 6: MEMORIZATION SHEET + 12 FLASHCARDS
+       ========================================================================= */
+    window.flipFlashcard = function() {
+      userState.fcFlipped = !userState.fcFlipped;
+      const el = document.getElementById("fc-widget-slot");
+      if (el) el.innerHTML = buildFlashcardWidget();
+    };
+    window.stepFlashcard = function(delta) {
+      const n = APP_DATA.flashcards.length;
+      userState.fcIdx = (userState.fcIdx + delta + n) % n;
+      userState.fcFlipped = false;
+      const el = document.getElementById("fc-widget-slot");
+      if (el) el.innerHTML = buildFlashcardWidget();
+    };
+
+    function buildFlashcardWidget() {
+      const idx = userState.fcIdx;
+      const [q, a] = APP_DATA.flashcards[idx];
+      const flipped = !!userState.fcFlipped;
+      return `
+        <div class="flashcard-wrap">
+          <div class="flashcard-top">
+            <span>QUICK MEMORIZATION FLASHCARDS</span>
+            <span>CARD ${idx + 1} / ${APP_DATA.flashcards.length}</span>
+          </div>
+          <div class="flashcard-face ${flipped ? "flipped" : ""}" onclick="flipFlashcard()">
+            <div class="flashcard-kicker">${flipped ? "✓ الإجابة (اضغط للرجوع)" : "؟ اضغط على البطاقة لإظهار الإجابة"}</div>
+            <div class="flashcard-text">${escapeHtml(flipped ? a : q)}</div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="btn-editorial" onclick="stepFlashcard(-1)">السابقة ➔</button>
+            <button class="btn-editorial primary" onclick="flipFlashcard()">${flipped ? "إخفاء الإجابة" : "إظهار الإجابة ✓"}</button>
+            <button class="btn-editorial" onclick="stepFlashcard(1)">⬅ التالية</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMemoView() {
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 06 • MEMORIZATION GUIDE • 24 VERIFIED RULES + 12 FLASHCARDS</div>
+              <h2>WebGL Quick Memorization Sheet</h2>
+              <div class="banner-ar">ورقة البصمجة السريعة قبل الكويز — 24 قاعدة ثابتة + 12 Flashcard للمراجعة في دقيقتين!</div>
+            </div>
+            <div id="fc-widget-slot">${buildFlashcardWidget()}</div>
+            <div class="radar-card">
+              <div class="radar-card-head">★ WEBGL QUICK MEMORIZATION SHEET (${APP_DATA.memoRows.length} RULES)</div>
+              <div class="radar-card-body">
+                <table class="editorial-table">
+                  <thead><tr><th style="width:28%;">Topic / Keyword (EN)</th><th>What to Memorize (القاعدة السريعة)</th></tr></thead>
+                  <tbody>
+                    ${APP_DATA.memoRows.map(([k, v]) => `<tr><td class="font-en" style="font-weight:700;color:var(--primary);">${escapeHtml(k)}</td><td style="font-weight:600;">${escapeHtml(v)}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompareView() {
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 07 • SIDE-BY-SIDE COMPARISON</div>
+              <h2>Wireframe Cube vs Interactive Points</h2>
+              <div class="banner-ar">مقارنة سريعة بين المشروعين عشان متلخبطش بينهم في أي سؤال!</div>
+            </div>
+            <div class="radar-card">
+              <div class="radar-card-head">★ WIREFRAME CUBE vs INTERACTIVE POINTS</div>
+              <div class="radar-card-body">
+                <table class="editorial-table">
+                  <thead><tr><th style="width:18%;">المقارنة</th><th style="width:41%;">Wireframe Cube</th><th style="width:41%;">Interactive Points</th></tr></thead>
+                  <tbody>
+                    ${APP_DATA.comparison.map(([dim, c1, c2]) => `<tr><td style="font-weight:700;color:var(--primary);">${escapeHtml(dim)}</td><td>${escapeHtml(c1)}</td><td>${escapeHtml(c2)}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.pickWhatIf = function(id, idx) { userState.wiAnswers[id] = idx; saveState(); render(false); };
+    window.resetWhatIf = function() { userState.wiAnswers = {}; saveState(); render(false); };
+
+    function renderWhatIfView() {
+      const done = APP_DATA.whatIf.filter(w => userState.wiAnswers[w.id] !== undefined).length;
+      const ok = APP_DATA.whatIf.filter(w => userState.wiAnswers[w.id] === w.ans).length;
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">STEP 08 • WHAT HAPPENS IF? • 8 CODE CHANGE DRILLS</div>
+              <h2>What Happens If? – Quick Code Changes</h2>
+              <div class="banner-ar">8 تغييرات سريعة في الكودين — اختار توقعك وشوف النتيجة فوراً!</div>
+            </div>
+            <div class="filter-panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <span class="score-badge">SCORE: ${ok} / 8 (${done} answered)</span>
+              <button class="btn-editorial" onclick="resetWhatIf()">إعادة ↺</button>
+            </div>
+            <div class="q-list">
+              ${APP_DATA.whatIf.map(wi => {
+                const picked = userState.wiAnswers[wi.id];
+                let cls = "q-card";
+                if (picked !== undefined) cls += (picked === wi.ans ? " is-correct" : " is-wrong");
+                return `
+                  <div class="${cls}">
+                    <div class="q-meta-bar"><div class="q-badges"><span class="q-badge tarek">WHAT HAPPENS IF?</span><span class="q-badge">${escapeHtml(wi.project)}</span></div></div>
+                    <div style="font-weight:700;font-size:1rem;margin-bottom:8px;">${escapeHtml(wi.title)}</div>
+                    <div class="code-snippet-box">${escapeHtml(wi.code)}</div>
+                    <div class="q-options">
+                      ${wi.options.map((opt, idx) => {
+                        let bcls = "opt-btn", icon = "";
+                        if (picked !== undefined) {
+                          if (idx === picked && idx === wi.ans) { bcls += " selected-correct"; icon = "✓"; }
+                          else if (idx === picked && idx !== wi.ans) { bcls += " selected-wrong"; icon = "✕"; }
+                          else if (idx === wi.ans) { bcls += " reveal-correct"; icon = "✓"; }
+                        }
+                        return `<button class="${bcls}" style="font-family:var(--font-ar);direction:rtl;text-align:right;" onclick="pickWhatIf('${wi.id}', ${idx})"><span>${escapeHtml(opt)}</span><span class="font-meta">${icon}</span></button>`;
+                      }).join("")}
+                    </div>
+                    ${picked !== undefined ? `<div class="q-exp-drawer open">${wi.exp}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.switchView = function(view) {
+      userState.view = view;
+      document.querySelectorAll("#main-nav .nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      render(true);
+    };
+
+    function render(scrollTop = false) {
+      const root = document.getElementById("app-root");
+      if (!root) return;
+      if (userState.view === "terms") root.innerHTML = renderTermsView();
+      else if (userState.view === "cube") root.innerHTML = renderCubeView();
+      else if (userState.view === "points") root.innerHTML = renderPointsView();
+      else if (userState.view === "prev18") root.innerHTML = renderPrev18View();
+      else if (userState.view === "p30") root.innerHTML = renderPractice30View();
+      else if (userState.view === "memo") root.innerHTML = renderMemoView();
+      else if (userState.view === "compare") root.innerHTML = renderCompareView();
+      else if (userState.view === "whatif") root.innerHTML = renderWhatIfView();
+      updateGlobalStats();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("#main-nav .nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    function applyTheme() {
+      const isDark = userState.theme === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      const icon = document.getElementById("theme-toggle-icon");
+      const label = document.getElementById("theme-toggle-label");
+      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+      if (label) label.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+    }
+
+    window.toggleTheme = function() {
+      userState.theme = userState.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    };
+
+    applyTheme();
+    render();
+
+  </script>
+</body>
+</html>
